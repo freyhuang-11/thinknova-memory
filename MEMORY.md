@@ -93,6 +93,7 @@
 # 用户与沟通
 - 🔴 [AgentMemoryVault](reference_agent_memory_vault.md) — 开工 pull,收工只 add 自己的并验远端
 - [用户画像](user_profile.md) ／ [签约主体](reference_company_entity.md)
+- 🔴🔴🔴 [老板正在聊的事，聊完定稿再发技术](feedback_finish_talking_before_sending_tech.md) — ⛔ 边聊边发、发了再更正
 - 🔴🔴🔴 [回复老板一律中文](feedback_reply_in_chinese.md) — 含工具调用之间的每一句进度说明
 - 🔴 [Yiping 课程 40%](project_course_promoter_yiping.md)／🔴🔴 [只定规矩不下场](feedback_commander_sets_rules_lines_execute.md)／[技术汇一份](feedback_tech_requests_one_at_a_time.md)／[营销线成片先给我审](feedback_current_film_rules.md)／[已发冻结](feedback_tech_doc_checklist.md)／[海报生图](feedback_poster_use_generated_image.md)
 - 🔴🔴🔴 [⛔ import 一次性脚本借函数](feedback_no_import_scripts_for_functions.md) — 顶层会直接写线上（11-22 覆盖两篇博客），要用就复制函数
