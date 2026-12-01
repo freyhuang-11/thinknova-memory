@@ -28,19 +28,19 @@
 | **下方向判断 / 给老板拍板 / 否掉一条老规矩** | 🔴 先跑 `steelman` → [[feedback-thinking-protocol]] |
 | YouTube 上传 / GSC / 教程页 | 🔴 → [[project-thinknova-guide-multilang]] |
 | 接国内营销线的活 / 周日档·周一档 | 🔴 send_message 到「THINK NOVA marketing」→ [详](feedback_reach_sibling_sessions.md)；只给主题/受众/约束 → [详](feedback_brief_marketing_what_not_how.md) + [[feedback-boss-rulings]] |
-| 技术发来新文档 / 国内版协作 / 说「技术没回信」 | 新发件地址没回信先查垃圾箱 → [详](feedback_gmail_spam_blind_spot.md)；国内版走 agent-md 仓库 → [详](reference_agent_md_repo.md)；归档技术侧文档、覆盖旧记忆；🔴🔴 老板转来=已部署，当场线上核；🔴 技术回执来信 → 核完直接回复那封写漏改（11-26 授权），新问题仍写文档给老板转 |
+| 技术发来新文档 / 国内版协作 / 说「技术没回信」 | 没回信先查垃圾箱 → [详](feedback_gmail_spam_blind_spot.md)；国内版 → [详](reference_agent_md_repo.md)；归档技术侧文档；🔴🔴 老板转来=已部署，当场线上核；🔴 技术回执 → 核完直接回复漏改（11-26 授权）；老板正在聊的事聊完再发 |
 | 接「上次的活」 / 给海外 Codex 同步素材 | [[feedback-parallel-sessions-check-first]] ／ 素材走老板 Drive 同步文件夹 → [详](reference_drive_sync_overseas.md) |
-| 战略台 / 任务清单 / 各角色在干嘛 / 活动进日历 | 🔴 [战略台+待办板+老板工作台](reference_strategy_dashboard.md)；[周一活动扫描](feedback_weekly_event_scan.md) |
-| 想装闹钟/定时任务 / 心跳频率 ／ 开重活前看内存 | 🔴 [[feedback-heartbeat-not-cron]] — `7 * * * *` 全天；重启先重建 ／ 看提交余量走 `_with_lock.py` → [详](feedback_memory_commit_headroom.md) |
+| 战略台 / 任务清单 / 活动进日历 | 🔴 [战略台](reference_strategy_dashboard.md)；[周一活动扫描](feedback_weekly_event_scan.md) |
+| 定时任务 / 心跳频率 ／ 开重活前看内存 | 🔴 [[feedback-heartbeat-not-cron]] — `7 * * * *`；重启先重建 ／ 提交余量 → [详](feedback_memory_commit_headroom.md) |
 | **获客判断 / 报价** | 🔴 [现行口径](feedback_current_film_rules.md) 第三节（全自动、前置条件）；⛔ 扫 / 回 WhatsApp（11-14） |
 | FB / GPT 投流 | 全部暂停，重开要老板定 |
 | **谈收入 / 算转化 / 做增长判断** | 🔴🔴🔴 [收入真值](reference_thinknova_revenue_truth.md) — 大多是测试数据；付费全来自老板线下演示 |
-| **说「找不到 / 没有这个东西」** | 🔴🔴🔴 [先搜会话记录](feedback_search_transcripts_too.md) — `*.jsonl` 可直接 grep |
-| **转述子 agent 结论 / 下根因** | 🔴🔴🔴 [verify-before-relaying](feedback_verify_before_relaying.md) — 自己跑一遍再报；没证据就说不知道 |
+| **说「找不到 / 没有」** | 🔴🔴🔴 [先搜会话记录](feedback_search_transcripts_too.md) |
+| **转述子 agent 结论 / 下根因** | 🔴🔴🔴 [自己核一遍再报](feedback_verify_before_relaying.md) |
 | 烧 agent/海报线单、写 offer/sellingPoints | 🔴 [[reference-thinknova-paths]] 09-19/09-20 段 — 输入侧红线·海报线建单配对 |
-| **找对标 / 拆别人爆款** | 🔴🔴 先开 [对标工具链](reference_benchmark_toolchain.md) — yt-dlp 在 `_tools/ytdlp_env`，⛔ 重装 |
-| 流量少的平台怎么试 / MCP 让 AI 找到我们 | 🔴 每条 24h+48h 看数调下一条；MCP 可发现性方案 → [详](feedback_low_traffic_24h_48h_iterate.md) |
-| **出片 / 审片 / 做对外内容 / 给客户 MCP 定规则** | 🔴🔴🔴 [现行出片口径](feedback_current_film_rules.md)（唯一权威，七条 + 审片重出 + 作废表）；原话来龙去脉 → [[feedback-boss-rulings]] |
+| **找对标 / 拆爆款** | 🔴🔴 [对标工具链](reference_benchmark_toolchain.md) — ⛔ 重装 yt-dlp |
+| 流量少的平台怎么试 / MCP 可发现性 | 🔴 每条 24h+48h 看数调下一条 → [详](feedback_low_traffic_24h_48h_iterate.md) |
+| **出片 / 审片 / 对外内容 / 客户 MCP 规则 / 客户安装搭建** | 🔴🔴🔴 [现行出片口径](feedback_current_film_rules.md)（唯一权威：七条 + 一 b 12-01 合并版 + 审片 + 作废表）；原话 → [[feedback-boss-rulings]] |
 
 ## 🔴🔴🔴 L-1 · 唯一入口:[行动闸门](feedback_action_gates.md)
 六道闸依次过:**闸0 三件套** → 现状源 → 字节账 → 爆炸半径 → attemptCount → 单条验证+老板过目才铺开（平台配置 / 花钱这类；自家内容风格自己定，11-24）。
@@ -93,12 +93,12 @@
 # 用户与沟通
 - 🔴 [AgentMemoryVault](reference_agent_memory_vault.md) — 开工 pull,收工只 add 自己的并验远端
 - [用户画像](user_profile.md) ／ [签约主体](reference_company_entity.md)
-- 🔴🔴🔴 [老板正在聊的事，聊完定稿再发技术](feedback_finish_talking_before_sending_tech.md) — ⛔ 边聊边发、发了再更正
+- 🔴🔴🔴 [老板正在聊的事，聊完再发技术](feedback_finish_talking_before_sending_tech.md)
 - 🔴🔴🔴 [回复老板一律中文](feedback_reply_in_chinese.md) — 含工具调用之间的每一句进度说明
 - 🔴 [Yiping 课程 40%](project_course_promoter_yiping.md)／🔴🔴 [只定规矩不下场](feedback_commander_sets_rules_lines_execute.md)／[技术汇一份](feedback_tech_requests_one_at_a_time.md)／[营销线成片先给我审](feedback_current_film_rules.md)／[已发冻结](feedback_tech_doc_checklist.md)／[海报生图](feedback_poster_use_generated_image.md)
-- 🔴🔴🔴 [⛔ import 一次性脚本借函数](feedback_no_import_scripts_for_functions.md) — 顶层会直接写线上（11-22 覆盖两篇博客），要用就复制函数
-- 🔴🔴 [⛔ 一直新开 Chrome](feedback_chrome_no_new_window.md) — 老板 Chrome 本来就登 freyhuang，先看已有标签再用，别 createIfEmpty 开一堆窗口
-- 🔴🔴🔴 [文件放哪](feedback_file_placement.md) — 桌面=`D:\SamsoData\Desktop`,C 盘桌面是假的;桌面只放成片/成图；做出的视频当场 SendUserFile 发进对话框 → [详](feedback_send_videos_in_chat.md)
+- 🔴🔴🔴 [⛔ import 一次性脚本借函数](feedback_no_import_scripts_for_functions.md) — 要用就复制函数
+- 🔴🔴 [⛔ 一直新开 Chrome](feedback_chrome_no_new_window.md) — 先看已有标签再用；没有 Claude 标签组时只开 1 个并一直复用
+- 🔴🔴🔴 [文件放哪](feedback_file_placement.md) — 桌面=`D:\SamsoData\Desktop`；只放成片/成图；视频当场 SendUserFile → [详](feedback_send_videos_in_chat.md)
 
 # ThinkNova(实体店内容 SaaS)
 
@@ -124,10 +124,10 @@
 - 🔴🔴 验收四铁律 → [详](feedback_evidence_standard.md)
 
 # 商务与融资
-- 🔴🔴🔴 [邮件线](project_overseas_email_outreach.md) — 每天 150 封、两箱全天均匀发、撞 550 停到第二天(11-26),系统 `03_工作台\邮件推广系统\`
-- 🔴🔴 [投资人线](project_thinknova_investor_plan.md) — 谈融资/预算前必读，内部件不外发；现行看文件里 11-11 v8
+- 🔴🔴🔴 [邮件线](project_overseas_email_outreach.md) — 每天 150 封均匀发；退信率 >15% 自动写 STOP 停发，解除要老板定
+- 🔴🔴 [投资人线](project_thinknova_investor_plan.md) — 谈融资前必读，内部件不外发
 
 # 其他
 - 🔴🔴 入口=本机 `README_从这里开始.md`+Obsidian「① 从这里开始」;归档=移动不删
-- [数据路线 11-22](project_thinknova_data_strategy_1122.md) — 改计划书 / 隐私协议 / 数据回传需求前必读
+- [数据路线 11-22](project_thinknova_data_strategy_1122.md) — 改计划书 / 隐私协议前必读
 - [直播口径（直播已暂停）](feedback_livestream_positioning.md) ／ [占电脑的活 02:00 后](feedback_boss_computer_and_review.md)
