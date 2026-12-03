@@ -94,6 +94,7 @@
 - 🔴 [AgentMemoryVault](reference_agent_memory_vault.md) — 开工 pull,收工只 add 自己的并验远端
 - [用户画像](user_profile.md) ／ [签约主体](reference_company_entity.md)
 - 🔴🔴🔴 [老板正在聊的事，聊完再发技术](feedback_finish_talking_before_sending_tech.md)
+- 🔴🔴🔴 [心跳每拍读 Muse 共用待办表新行](feedback_read_muse_sheet_every_beat.md) — 老板口述经 Muse 交代给总指挥；用 download_file_content 导 csv 读全表
 - 🔴🔴🔴 [回复老板一律中文](feedback_reply_in_chinese.md) — 含工具调用之间的每一句进度说明
 - 🔴 [Yiping 课程 40%](project_course_promoter_yiping.md)／🔴🔴 [只定规矩不下场](feedback_commander_sets_rules_lines_execute.md)／[技术汇一份](feedback_tech_requests_one_at_a_time.md)／[营销线成片先给我审](feedback_current_film_rules.md)／[已发冻结](feedback_tech_doc_checklist.md)／[海报生图](feedback_poster_use_generated_image.md)
 - 🔴🔴🔴 [⛔ import 一次性脚本借函数](feedback_no_import_scripts_for_functions.md) — 要用就复制函数
