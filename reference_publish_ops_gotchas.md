@@ -107,3 +107,9 @@ metadata:
 - TikTok 读评论 / 私信（11-13 实测）：Studio 评论页 tiktokstudio/comment 能直接读；商家后台 business-suite/messages 私信列表在内嵌框里（innerText 要遍历 pg.frames），先关「Level up」推广框（点右上 ×，Esc 无效）；点进旧帖评论会弹**拖滑块验证** → ⛔ 碰，停；点消息请求会弹「Use Contact Card · Accept」条款框 → ⛔ 点。要看全只能请老板手机看。脚本 TikTok/_auto/_acq_read.py --comments --requests。
 - TikTok publish.py 会把任务的 tags 字段再拼到 caption 末尾 → caption 里 ⛔ 再写 # 标签，否则重复（11-14 宠物店 / 头疗 / 蜡烛 / 手工皂 / 保险代理 5 条踩了）；_copy_check 已拦。
 - 出片：同一件货（狗绳、耳环这类）四镜都用同一张货的参考图出首帧，否则颜色配比镜镜不同（11-16 狗绳被总指挥点）；片尾按人群写（实体店写行业「给 X 店」、副业「给小生意」、自有品牌「给小品牌」、中介「给房产中介」）。
+
+## Instagram（12-04 起归营销线，@frey_lifedate，老板 Chrome 已登录）
+- 网页版**有定时**：发帖最后一步「添加 AI 标签」下面就是「定时发布内容」开关（日期下拉 + 时 / 分两个输入框，至少 20 分钟后）。工具包 instagram/publish.py 文档写「网页版没有定时」是过时的（老板 12-04 指出），⛔ 再照它说。
+- 老板 12-04 定：IG 所有片子都定时发。做法 = Chrome 里 instagram.com/scheduled_content →「定时发布内容」→ read_page 找对话框里 type=file 的 ref → file_upload（单次 ≤10MB，成片先压 1800k 码率）→ 裁剪选 9:16 → 继续×2 → 填配文 → 开 AI 标签 → 日期 / 时间（时分框用 JS focus `input[aria-label=Hours/Minutes]` 再打字）→ JS 回读配文和两个 checkbox → 点「预设发布时间」→ 刷新日历翻到那一周核到才算排上。
+- 「预设发布时间」是对外动作：要老板在营销线亲口同意（12-04 已说「所有片子都做定时发」）。
+
