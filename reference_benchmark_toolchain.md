@@ -11,6 +11,7 @@ metadata:
 | 拉 YouTube / B 站 / TikTok 数据和字幕 | yt-dlp 2026.08.19 | `03_工作台/_tools/ytdlp_env/Scripts/yt-dlp.exe`(独立环境,10-18 装) | YouTube 拉音频被「不是机器人」拦,**拉自动字幕能用**(10-18 竞品 5 条就是这么拆的) |
 | 拉抖音 | 同上 | 同上 | ❌ 403「Fresh cookies needed」,换了新鲜 cookie 也不行(抖音加了签名);分享页 iesdouyin 也不给数据 |
 | 抖音替代 | 老板日常 Chrome(claude-in-chrome) | 单条视频页 `douyin.com/video/<id>` | ✅ 能读标题 / 发布时间 / 赞评藏转 / 评论;搜索几次后要「一键登录」(老板本人点);Playwright 档案搜索会弹人机验证 ⛔ 碰 |
+| 抖音单条（老板 Chrome 最小化 / 不在时） | **App 内置浏览器**（mcp__Claude_Browser__*，不登录） | 12-10 实测 ✅：开 `douyin.com/video/<id>`，第一次会跳首页，再开一次即可；弹出登录框点右上 × 关掉（⛔ 登录）；视频能加载（28 秒竖屏 576×1024）。看帧：JS 给原 video 加 `position:fixed` 全屏样式（⛔ appendChild 搬走，会断流），`currentTime` 跳秒 → 每帧先 screenshot（scale 0.1 刷新）再 zoom 视频区域读烧录字幕。只能读烧录字幕，听不到声音 |
 | 小红书 | **rednote 发布档案(已登录)** | `新内容_外部学习_0929/对标_1022_换方向/_rn_search.py`(搜)+ `_rn_note.py`(在搜索页点开卡片读正文/赞藏评/评论) | ✅ 10-22 实测能用;⛔ 直接开笔记链接(缺 xsec_token 显示「暂时无法浏览」);老板日常 Chrome 的 xiaohongshu.com 没登录 |
 | 数据 + 文字稿一条龙 | dbskill `dbs-video-extract` | `00_规格与参考/dbskill/skills/dbs-video-extract/` | 要付费 TikHub / 轻抖,**没开通**;⛔ 替老板买 |
 | 转写 | faster-whisper small | 本机 | 有音频就能转 |
