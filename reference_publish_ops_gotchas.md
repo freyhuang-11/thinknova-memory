@@ -116,3 +116,11 @@ metadata:
 - 🔴 12-06 踩坑：组里旧 IG 标签 JS 一直超时 45 秒，我连续 6 小时报「窗口最小化，等老板还原」——实际老板没最小化，是**标签自己卡死**，而且 11-02 这条早就写了 ⛔ 当成最小化、⛔ 让老板点开。**JS 超时第 1 次就照 11-01 办法：关掉卡死的标签 → 在组里新开一个 → navigate 重试（新开组内标签不算开新窗口）；还超时就把报错原文报总指挥**，⛔ 等老板。
 - 截图坐标：screenshot 回的图宽 = 视口宽（1536），按图上像素点就行；⛔ 再乘 2。
 - 🔴 12-06 起 IG（及 Facebook）文案单独写，⛔ 直接照搬 TikTok：Meta 把「Comment 👇 / drop your guess below / 评论区见 / 点赞转发」算互动诱饵、降分发（总指挥审 91 附件，transparency.meta.com Engagement Bait）；只留「点名一类人 + 具体问题」。_copy_check ⑦ 已加（IG 任务按 ai_label 字段或 _ig_ 路径识别）。12-06 前已排的 IG 02–10 都含这类句子，按「已排不动」没改。
+- 🔴 12-11 02:0x IG 上传卡在处理条的原因（实测·一次）：Chrome 前台标签是老板的 Gmail，我的标签 visibilityState=hidden；后台标签里用同一个本地 mp4 建 <video>，12 秒 readyState 仍是 0（片长都读不到），IG 要先读片子才进裁剪页，所以一直停着。截图、zoom、组内换新标签都没用（新标签也开在后台）。看前台是哪个标签：PowerShell `Get-Process chrome | ? MainWindowTitle`。**先看标签 visible 再传，hidden 就别传**；没做过「标签可见时同一条能传」的对照，⛔ 说成已证实。读 IG 数字、点 Search Console、看 YouTube Studio 在 hidden 标签里都行。
+
+## Search Console 请求重抓（12-11 实测，hidden 标签里 7 页都成功）
+- 每页一轮：navigate 总览页 → 等 15 秒 → 点 (760,33) → **zoom 截一小块（不截这一下，字打不进去）** → JS 对 `input[role=combobox][aria-label*="任何网址"]` focus + select → type → Return → 等 28 秒 → JS 核页面上的网址等于要查的那个，再点「请求编入索引」→ 等 50 秒 → 核「已将网址添加到优先抓取队列」。等 35 秒不够；没核到回执就重点一次。
+- ⛔ 和发布脚本同时跑：物理内存掉到 0.2 GB 时截图超时，TikTok 上传页也 30 秒打不开（12-11 02:44 一米拉茶因此中断）。
+
+## rednote 定时上限 = 14 天，精确到钟点（12-11 实测）
+- 12-11 02:34 排 12-26 20:00 → 脚本中止「定时没落上」，线上没留下；要等 12-12 20:00 以后才排得进。排期先算：定时时刻 − 14 天 = 最早能排的时刻。
