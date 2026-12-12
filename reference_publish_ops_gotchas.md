@@ -129,3 +129,7 @@ metadata:
 - rednote 读评论原文：`发布队列/_xhs_comments_read3.py "<标题片段>"` 能用（点封面进详情）；_read2 走的评论管理页已经没有了。笔记列表五个数 = 浏览 / 评论 / 其余三个还没核。
 - IG 单条成效：帖子页点「查看成效分析」→ /insights/media/<id>/，有观看人数、收藏、分享、进主页、新关注（hidden 标签里也能读）。
 - 回小红书评论：用 发布队列/_xhs_reply_comment.py "<标题片段>" "<昵称>" "<原文>" --dry 先看截图（_xhs_reply_dry.png），再去掉 --dry；12-12 第一次用，发出后页面上看到「作者」回复。
+- 🔴 12-13 02:0x IG 标签进不了前台，这些都试过没用，⛔ 再试：页面里 window.open（被拦，返回 false）、页面里插一个 target=_blank 链接再点（不开新标签）、组里换新标签（仍在后台）。看谁在前台：PowerShell 只截屏幕最上面 120 像素看标签栏（scratchpad 的 shot.ps1 写法：CopyFromScreen 0,0 → 1536x120）。窗口最小化时 innerWidth=0，用 ShowWindowAsync(句柄,9) 能还原，但还原后前台仍是别的标签。hidden 标签里 IG 主页 Reels 网格也可能不渲染（12-13 读到 0 条）。唯一办法 = 老板白天点一下 Instagram 标签并留在最前。
+- TikTok「最多提前 10 天」精确到钟点：12-13 02:12 排 12-23 19:00 被脚本拦。排期先算：定时时刻 − 10 天 = 最早能排的时刻（19:00 的片要等 10 天前的 19:00 之后）。
+- rednote publish.py --dry 填完不退出（留浏览器给人看），外面要套 timeout；超时杀掉时日志会写「Page crashed」，那是被杀，不是出错，线上不留东西。正式跑完若「列表里没读到定时时间」，用 _night_read.py 看卡片行「定时发布 / 日期」核。
+- _gsc_inspect.py 60 页要跑 7 分钟左右，输出重定向时加 python -u，timeout 给 900。
