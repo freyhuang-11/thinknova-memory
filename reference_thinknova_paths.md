@@ -433,3 +433,8 @@ WhatsApp 只把**带协议头**的当可点链接。写 `thinknova.top` 是纯�
 
 ## 10-21 · 建单字段别带句点缩写（总指挥查的根因）
 - 店名「Diya & Co. Sweets」里「Co.」的句点被编剧台词校验当断句：实际 5 句被数成 6 句 → 「lines count does not match shot count」连失败 5 次（task_193dae42fe21）。技术侧计数 bug 未修前，店名 / 商品名 / offer 避开 Co. / St. / No. / Bhd. 这类带句点的缩写。
+
+## 客户创作规则（服务端）读写 · 12-13 实测
+- 读：`GET https://api.thinknova.top/admin/api/v1/mcp-automation/project-rules/<用户号>`（在 admin.thinknova.top 页里 fetch，credentials include）→ data.version / data.project_key / data.rules（编剧要求 = `editorial_instructions`）。
+- 写：同一地址 `PUT`，头带 GET 响应头里的 `x-csrf-token`，body `{project_key, expected_version, rules:{只放要改的栏}, remove:[]}`；只改给出的栏，其他栏不变（六家读回核过）。写前先给老板看原文；先写一家读回再铺开。
+- 用户号：Emily 1760、刘总 1771、小李哥 1778、木子 1773、Jacky 1772、九哥 1699、Gloria 1763（没续费不动）。
