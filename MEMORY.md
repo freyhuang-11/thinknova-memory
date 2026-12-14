@@ -132,3 +132,4 @@
 - 🔴🔴 入口=本机 `README_从这里开始.md`+Obsidian「① 从这里开始」;归档=移动不删
 - [数据路线 11-22](project_thinknova_data_strategy_1122.md) — 改计划书 / 隐私协议前必读
 - [直播口径（直播已暂停）](feedback_livestream_positioning.md) ／ [占电脑的活 02:00 后](feedback_boss_computer_and_review.md)
+- [活动报名我来填](feedback_event_registration_i_fill.md) — 免费报名表直接填交；成功后记日历 + 待办表通知 Muse；收费 / 建账号 / 验证码停下报老板
