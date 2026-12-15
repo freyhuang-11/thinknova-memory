@@ -18,7 +18,7 @@ metadata:
 | 拆 | `dbs-benchmark`(选对标五重过滤)、`dbs-deconstruct`、`dbs-hook`、`cheat-learn-from`(归档在 `~/.claude/skills/_archive_2026-09-28/`) | dbskill / 归档 | 都只拆不抓,要先喂链接或文字稿 |
 | 存档 | — | `03_工作台/新内容_外部学习_0929/对标_<日期>_<主题>/` | 只学结构和开头,⛔ 搬画面音频原文案 |
 
-相关:[[feedback-benchmark-trending-each-analysis]] [[reference-content-skills-dbskill-agentmotion]] [[reference-skills-routing]]
+相关:[[feedback-content-weekly-and-self-check]] [[reference-content-skills-dbskill-agentmotion]] [[reference-skills-routing]]
 
 ## 选对标的口径(老板 10-21 纠正)
 - 只找**和我们同类**的:AI 做的 / 没有真人出镜的。真人出镜片哪怕数据好也只借选题,⛔ 当对标。

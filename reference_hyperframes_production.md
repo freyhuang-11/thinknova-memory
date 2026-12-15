@@ -7,18 +7,9 @@ metadata:
   originSessionId: 6862e621-cd1a-482c-a813-ec6d018d14ad
 ---
 
-> ⚠️ 11-26 审计：部分过时——渲染技术坑（三层合成、冻帧、字体、track、内存）有效；工作流和模板是 07 月口播/动效线 处理：工作流 1、2（老板口播抠像、无声版交老板配音）、「小蓝式模板」、10-19「客人对店主说」六条标历史（仅纯旁白/动效类）；「关键坑」整节保留。冲突处一律按 feedback_current_film_rules.md。
-
+> 只用于纯动效片、旁白长片、教程片；剧情片不走这里。 出片、台词、对外说法一律以 [[feedback-current-film-rules]] 为准。
 
 **ThinkNova营销视频生产线(2026-07-16建成,已产出5条成片)**:老板录口播/生成素材 → 我用 HyperFrames(npm,配小蓝prompt bank方法论)全自动合成交付。
-
-## 工作流
-1. **口播正片**(①②那类):老板录口播(纯色墙+半身构图+光亮)→ faster-whisper转写(scratchpad/asr-venv,词级时间戳+opencc繁转简+FIX错字表)→ `hyperframes remove-background`抠像(CPU约0.9s/帧,75s≈35分钟)→ 生成器拼合成(gen_finals.py)→ render → 桌面交付。
-2. **纯动效成片**(③④⑤那类):素材库成片+录屏直接拼,零实拍,无声版交老板配音。
-3. 项目在 `scratchpad/hf-test/my-video`(会话级!丢了`npx hyperframes init --example blank`重建,合成html备份在 对外推介/ 无,**重要合成应拷回项目目录**)。
-
-## 定稿模板(小蓝式,demo5版,老板拍板)
-浅蓝白舞台(#F5F9FD渐变+蓝点阵)+ ThinkNova蓝#2E6BFF/橙#FF7A29 + **人像下半区白描边**(drop-shadow四向6px白)+ **头顶元素一拍一换**(chip+大字/白卡/成片卡/清单/等式/CTA)+ **短句字幕悬头顶y600**(深蓝+白光晕)+ 蓝块slam(金句2-4次)。小蓝方法论:字幕分档/锁人声/两色封顶/砸4-6帧/字微呼吸/永不盖脸;背景=固定舞台元素轮换,不整场切换。
 
 ## 🔴 关键坑(都踩过)
 - **8GB内存机器渲不动"75s全程透明人像"**:alpha源强制提取成PNG序列,Chrome解码位图累积~3GB后固定帧号卡死(878帧),换采帧模式/清缓存均无效。**解法=三层合成(07-18定型,正片①②实证)**:①底版comp(去掉person+slam,轻量jpg输入)正常渲;②砸字层单独comp渲透明webm(--format webm);③ffmpeg叠人像+白描边(alpha膨胀dilation×6≈CSS白描边)+叠砸字层。脚本=_合成源文件/gen_layers.py(自动拆层)+run_queue2.sh(全流水线含composite滤镜图)。
@@ -37,4 +28,3 @@ metadata:
 ## 10-19 更新（老板点头）
 - `npx skills add heygen-com/hyperframes -g -a claude-code -y` 装到 ~/.claude/skills，现在 7 → 21 个 HF 技能（新增 embedded-captions / hyperframes-audio / media-use / general-video / motion-graphics / faceless-explainer / product-launch-video / talking-head-recut 等）；CLI `npx hyperframes@latest` = 0.8.174，doctor 只缺可选项（whisper-cpp / Kokoro / MusicGen / Docker）+ 内存低。
 - 旧版（含我改过的中文 description）备份在 `99_归档/hyperframes_skills_备份_20261019/`。
-- 10-19 那周 6 条「客人对店主说」是自写 ffmpeg+PIL 拼的（`新内容_2分钟_1019/assemble.py`），违反路由表第 1 条且台账没写理由；下一批先走 hyperframes 试一条，对比渲染时长再定。

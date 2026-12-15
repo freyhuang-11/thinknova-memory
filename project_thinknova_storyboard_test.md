@@ -8,9 +8,6 @@ metadata:
   modified: 2026-07-30T18:44:17.515Z
 ---
 
-> ⚠️ 11-26 审计：部分过时——取证和接口手册（admin base、全料入口、案例单条 PUT、建单必填、抽帧命令）全部有效 处理：「未验/待办」节（07-31 旧悬案）删掉或归档；「两模型定位」在 448/503/H3 主力下还用不用，拿不准，待核。冲突处一律按 feedback_current_film_rules.md。
-
-
 # 故事板/生图/i2v · 取证手册与定案(07-31 里程碑清账版)
 > 过程流水与旧实验 → `archive/storyboard_test_history_to_0729.md`。裁格/黑幕/提示词/长度现状 → [[project-thinknova-0729-screenwriter-stack]](唯一现状源)。
 
@@ -33,10 +30,3 @@ metadata:
 - **appearanceMode > visualFocus > videoStyle > paceLevel > 骨架 > visualHint** 的画面影响力序;板层不吃 appearanceMode(人物到 i2v 才删)。
 - **两模型定位(待改名)**:grok=口播/中文台词稳、**做不到硬切(溶解=能力边界)**、稳定性差会 502/503(失败退积分);omni=分镜执行准可硬切、有四角星水印、中文只崩数字单位与四字紧凑短语。
 - 编剧回退率历史:07-23 36.8%→07-28 20%→07-31 战役后失败即退款不再静默。
-
-## ③ 未验/待办(仍开放)
-- 三锁双参验证:`db787156c4c0` 在跑(人物3858+场景3859,grok482)——验管线是否提交2张;锁强度白天评。
-- omni 吃板真测(videoModelId=460)未做;门头锁 vs 招牌文字虚化互斥未验;visualHint「五格/六格」口径统一未做(板3×2=6格 vs boardCells 固定5,两层本就不同,非矛盾)。
-- 7 片型烧验(与案例预览回填流水线合一:烧→验→OSS→previewVideoUrl 回填,07-31 双单已跑通)。
-
-关联 [[project-thinknova-0729-screenwriter-stack]] [[project-thinknova-film-types]] [[reference-thinknova-multiref-model]] [[reference-thinknova-paths]]

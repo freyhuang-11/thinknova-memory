@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-27T16:18:28.381Z
 ---
 
-> ⚠️ 11-26 审计：部分过时——文件头已自认部分过期；还有几处具体冲突 处理：①「YouTube 配音默认叶子、声音决定片长」改成「仅纯旁白片」（11-23）；②删「YouTube 先攒着 private」（11-24 继续发）；③video-script-style 那一行改成「只管口语技巧，结构片长看 current_film_rules」；④删掉铁规矩 2 和第三、四节里 09-28 已归档的 cheat-*/hallmark；⑤`_burnsub.py` 注「白字黑描边 ⛔底框」；⑥冷邮件补「150 封两箱均匀」。冲突处一律按 feedback_current_film_rules.md。
+> skill 部分以 Obsidian「总指挥知识库/09_skills全场景表」为准；cheat-* 已归档不用。本文件主要看「二、发布与运营：场景 → 脚本」。 出片、台词、对外说法一律以 [[feedback-current-film-rules]] 为准。
 
 > 🔴 10-20 更新：skill 现行全表与冲突处理见 `03_工作台/skills整理_1020.md`。thinknova-prompts、video-script-style、high-retention-hook、hurricane-shot-prompt、xhs-note、xhs-growth、hkrr-clock 已用 darwin 方法对齐线上与老板 10 月口径（旧版 99_归档/skills_旧版_1020/）；外部 huashu-design、nuwa-skill 老板定不用；darwin 只借方法（9 维评分→每轮改一处→3 评委成对比较→更差就撤），不装其脚本。本文件里 cheat-* 组合拳、「hallmark 仍能加载」两段已过期；HyperFrames 21 个 skill 以 skills整理_1020.md 表为准。
 
@@ -39,9 +39,6 @@ metadata:
 
 1. **`hyperframes` 是视频/动画的强制入口。** 做/改/渲染任何视频、动画、动态图(含 promo、讲解片、
    带字幕的片、标题卡、叠加层)——**先读 `hyperframes`,再动手**。⛔ 不许手搓 ffmpeg + PIL + headless Chrome。
-2. **`cheat-score-blind` 是内部 sub-agent,主对话⛔绝对不许调。** 它靠 context 隔离才有意义。
-   只能由 cheat-score / cheat-predict / cheat-bump 通过 Task 派发。
-3. **顺序不能乱**(见「组合拳」段)。单独调一个中间 skill 拿到的是半成品。
 4. 🔴 **发布一律走脚本,一律预约,一天一条**(老板 09-17)。⛔ 不许我在浏览器里一步步点——烧额度。
    ⛔ 有副作用的脚本调试**一律 `--dry`**(09-16 我连跑 8 轮,在小红书草稿箱留了 15 条垃圾)。
 
@@ -111,7 +108,7 @@ metadata:
 |---|---|---|
 | 发 YouTube | `YouTube\upload.py` → `_publish.py` | 官方 API;**先跑闸门,非零不传**;`--skip-gate` 必须写理由并永久进台账 |
 | 验 YouTube 成片 | `YouTube\_check_short.py` | 机器闸:规格/开场非黑/静音<10%/切镜≥3/字幕 |
-| YouTube 配音 | `YouTube\_tts.py`(单句)/ `_vo.py`(逐拍合成+排时间轴) | 默认**叶子音色** `S_YZhb0p2a2` / rate 20(老板 09-27 定;本人音色 `S_rbgc0p2a2` ⛔ 当默认);**让声音决定片长**。🔴 YouTube 现「先攒着」只进 private 库存 |
+| YouTube 配音 | `YouTube\_tts.py`(单句)/ `_vo.py`(逐拍合成+排时间轴) | 默认**叶子音色** `S_YZhb0p2a2` / 只给旁白长片，语速见 voice_clone_pipeline(老板 09-27 定;本人音色 `S_rbgc0p2a2` ⛔ 当默认);**让声音决定片长**。🔴 YouTube 现「先攒着」只进 private 库存 |
 | 看 YouTube 数据 | `YouTube\stats.py` → `cheat-retro` → `cheat-bump` | 🔴 完播率=质量信号,播放量=人气信号;bump 前不许手动改权重凑分 |
 | 看 SEO / 搜索 | `YouTube\gsc.py` | ⛔ Index Coverage 和 Crawl Stats **没有 API**,只能人在网页导 CSV——不许编 |
 | 查爬虫准入/sitemap | `周分析\_run.py` | 🔴 它扫的是**我们自己的 sitemap 文件**;GSC 说的是 **Google 实际索引了什么**。两个源别混 |
@@ -178,56 +175,6 @@ metadata:
 - **`page.viewport_size` 在持久化上下文里是 None** ⇒ 尺寸只认 `innerWidth/innerHeight`。
 
 ---
-
-## 三、组合拳(顺序错了等于白做)
-
-- **做一条营销视频**:`cheat-seed` 定选题 → `video-script-style` 写台词 → `high-retention-hook` 磨前 3 秒
-  → `hkrr-clock` 排全片留存 → `hurricane-shot-prompt` 出分镜和提示词 → `cheat-predict` 锁预测
-  → 拍完 `cheat-shoot` → 发完 `cheat-publish` → T+3 `cheat-retro`
-- **做一条合成片**:`hyperframes`(入口)→ `hyperframes-core`(合同)→ `hyperframes-creative`(设计)
-  → `hyperframes-animation`(动效)→ `hyperframes-cli`(渲染)→ `_check_short.py`(机器闸)→ `upload.py`
-- **写一篇小红书**:`xhs-note` 四柱 → 图从 ThinkNova 烧 → `_check_xhs.py` 过闸 → `publish.py` **预约**发 → 要数据 → `cheat-retro`
-- **给老板一个方案**:第一性拆解 → `steelman` 立反方 → 对抗式审查逐句 → 才许发出 → [[feedback-thinking-protocol]]
-
----
-
-## 四、🔴 诚实清点(09-17 重记,上一版停在 08-11)
-
-**今天(09-17)我跑了博客/YouTube/小红书/TikTok 四条线,`skill` 一个都没调。**
-写小红书没走 `xhs-note` 四柱(直接照着 `_check_xhs.py` 的闸条倒推);TikTok 选题没走 `cheat-seed`;
-八条成片没有一条锁过 `cheat-predict` 盲预测 ⇒ **发完也没法复盘,数据回来只能靠感觉解释。**
-→ 这正是 08-11 那次认账的同一个病:**闸门(打分)在用,选题和受众(cheat-seed/persona)一直空着。**
-
-**子 agent 也一个没派。** [[feedback-action-gates]] 附「并行」写着:扫描类/调研类/逐条改写类丢给子 agent,
-**写配置和烧单我自己来**。09-17 八条 TikTok 成片的压制、七个 job 文件的生成,都是我串行自己干的。
-
-**已归档但仍能被加载**(`~/.claude/skills_archive_2026-09-07/`):`hallmark` · `media-use` · `xiaolan-aroll` · `xiaolan-broll`
-⚠️ **「归档」≠「用不了」** —— 09-17 实测 `hallmark` 仍然正常加载。要做落地页/重设计时它照样可用。
-
-🔴 **规矩:动手之前先问一句「这件事有没有现成的 skill 或脚本」。** 手搓之前,先在本表里找不到对应行,才许手搓。
-
-关联:[[feedback-thinking-protocol]] [[feedback-action-gates]] [[reference-cheat-gates-calibration]] [[project-thinknova-xhs-line]] [[project-thinknova-marketing]] [[feedback-boss-rulings]]
-
-### 🔴🔴 TikTok 自动发布 · 09-18 又买到的三条（都是我自己制造的坑）
-
-1. **提交前必须等安全检查跑完。**
-   点「预约发布」后会弹「**继续发布?检查尚未完成,仍要发布?**」〔取消〕〔立即发布〕,
-   而预约稿⛔不能点「立即发布」⇒ 整条卡死。
-   ⚠️ **我 09-17 把它归因成「今日检查次数已达上限」——错了**:09-18 新的一天、当天第一条照样弹。
-   真因是**我点太快**(页面自己写着「正在检查。此过程大约需要 10 分钟」)。
-   ⇒ 轮询到正文里**没有「正在检查」**再提交。实测等 10 秒就过了。
-
-2. 🔴 **⛔ 别关掉最后一个标签页** —— Chrome 没有标签会**直接退出**。
-   下一条任务报「连不上你的 Chrome」,看着像端口没开,**其实是浏览器没了**。
-   同一个坑今天踩了两处(`run_batch.py` 清理 + `tt_post.py` 的 `finally: pg.close()`),都已加「先开空白页」。
-
-3. 🔴 **作品列表是懒加载,只读首屏会把还在的稿子报成「没发出去」。**
-   09-18 实测:7 条里 2 条被挤出首屏 ⇒ 误报失败。
-   ⚠️ **这种假失败最危险 —— 会诱发重复发布**(小红书那 15 条垃圾草稿就是这么来的)。
-   ⇒ 判「在不在」一律**滚到底**(`_verify7.py` / `_findone.py` 已内置)。
-
-**现有脚本**:`_chrome.py` 起浏览器 · `_tidy.py` 清 target(45+ 就连不上) ·
-`run_batch.py` 批量跑 · `_verify7.py` 逐条核对 · `_findone.py` 滚动找单条 · `_bio.py` 简介(未完成)。
 
 ## 2026-09-28 · 15 个 cheat-* skill 已归档
 - 位置 `C:/Users/samso/.claude/skills/_archive_2026-09-28/`（bump/init/learn-from/migrate/persona/predict/publish/recommend/retro/score/score-blind/seed/shoot/status/trends）。依据：自检 §C 30 天 Skill 调用 1 次、222 KB 占 system prompt。要用移回上一级即可；[[reference-cheat-gates-calibration]] 里的打分口径仍有效，只是工具不常驻。

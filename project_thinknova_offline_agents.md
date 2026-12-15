@@ -8,8 +8,7 @@ metadata:
   modified: 2026-07-28T20:21:15.278Z
 ---
 
-> ⚠️ 11-26 审计：部分过时——第一、二、七节的接口和坑（弹窗、opsEditable 双写、task_no 取证、OSS、测试账号）有效 处理：「60 积分/条」「8/10/12/15 时长档」改成现拉；第六节「C1 扫码半自动 / 线下会 S$40」路线图标作废；07-29「PUT agents 打不出去」加「09-28 settings 修复后未重测」。冲突处一律按 feedback_current_film_rules.md。
-
+> 积分单价和时长档现拉线上；直连 PUT agents 的情况以 [[reference-thinknova-config-powers]] 为准。
 
 > ⚠️ 2026-10-14 体检：本文件部分产品事实（行业数 / 场景数 / 语言数 / 默认模型 / 时长 / 价格）已过时，**现行以 Obsidian「总指挥知识库/01_网站_国际版_功能与字段」实拉为准**；冲突时信知识库，并当场改本文件。
 
@@ -55,19 +54,6 @@ metadata:
 - **标准流程(用户口径,所有文档按此说话)**:海报=客户提信息→编剧层生文→文+参考图生图;视频=客户选案例→编剧层生文→文+参考图生板→**板(裁片或整板)+[人物,场景,产品] 参考数组生视频**。"纯文生=通用素材不是商家自己的内容,一定出问题"。参考图拆 3 种(各 1 张均选填,空槽=不参考、全不传=按案例生成)。
 - **前置步**:客户先选**时长**(现役档 8/10/12/15 秒,可配 5~30)+**模型**(自动匹配/手选),参考图槽数随模型变。**老板目标:客户只填商品名+价格就行**(07-27)。
 - 视频=重点。北极星=零动脑 [[feedback-thinknova-zero-brain-northstar]];合规=内容工具不做审查只守未成年底线 [[feedback-thinknova-content-not-compliance]];改线上配置边界 [[feedback-dont-edit-prod-config-structure]];交付验收 [[feedback-communication-principles]];定价 [[project-thinknova-pricing-ambassador]]。
-
-## 五、进行中 / 待办
-- **视频案例真预览回填**(07-12 启动):案例预览几乎全挂静态图,只 `food_s01_combo` 挂真视频。机制=测出的好视频沉淀成 `previewVideoUrl`,**攒够 20 条批量上传一次**(先攒 `视频制作平台分析/视频案例真预览_待回填/`:mp4+台账.md)。上传=传 COS→写 `previewVideoUrl`→保存→回读。**记录停在 0/20,待核。**
-- **🔴 icon 卡在前端白名单**:商家前端 bundle 白名单仅 ~26 键(sparkles/tag/receipt-text/layers/wrench/home/book/key/target 等),**utensils/scissors/gem 等行业专属键不存在 → config 写了也渲染兜底**(25 行业 vs ~10 可用键,数学上无差异化 = 行业卡图标重复的根因)。**config 侧已配齐**(两 agent 25 行业 iconKey+场景卡 flame/ticket/clapperboard/mic);已给技术 29 个 lucide 键清单 + 确认行业卡组件读 `industryFilters[].iconKey`。**加完前端映射表 config 即生效。待核技术是否发版。**
-- **🔴 lines 定宽切片器 bug(已给技术)**:后端在模型输出不合规时兜底把整段文字按约 18 字**定宽硬切**进 lines —— 断半句半词、还把指令文本切进台词(实证 task_39ff35731f6b / task_18f41bd2a6f5)。**这是"台词僵、一句一句没连贯"的真凶**,触发看运气。要技术:去掉定宽切片,不合规改按标点边界切或重掷。我侧已加【lines 输出纪律】+【连贯铁律】对冲。
-- **催技术**:板↔片一致性(现 ~83%,老板暂接受);编剧禁令字数不可靠→程序层 lines 校验重掷;供应商通道故障转移+中转站;给供应商 CDN 域名或 presigned URL 修 403(均在 OPS-20260724-04)。
-- **老板 07-12 指令(仍欠)**:核对后台总账+前端清单产出干净待办。总账=`01_问题诊断/待办总表快照_2026-07-12.md`。
-
-## 六、路线图 + 立项
-- 节奏(07-09 拍板):①前端问题整理→②商业化拉新→③后台 30 来项**边推广边修**。已定:拆解图 4 案例(`_x_exploded` 海报)下架 / 30 秒入口暂藏 / 不后期烧字幕。
-- **C1 一键发布(07-14 定案)= P0 扫码半自动**(成片页「发布」→二维码→手机 H5);**P1=聚合商(Ayrshare 类)> 自建直连**,本期不做;国内平台全走 P0。方案细节与两个坑见归档 6.7,深链配置 [[reference-thinknova-publish-schemes]]。
-- **C2 营销自动化=内容规划引擎**:锁行业→系统告诉今天发什么(天气/节假日/活动/一周主题)→选平台→尽量自动发;做不了也要"规划栏"逼商家每天进平台。排推广后出需求文档。
-- **自营销素材工厂**:案例 `coworking_office_s11_product_pitch`(商务办公·S11,CTA=dm_booking)=平台自宣传视频的口播素材来源;爆炸大字/录屏/拼接归剪映。线下会议=每周 1-2 场 75 分钟体验工作坊,S$40/¥212 入门。
 
 ## 七、环境坑
 - **harness**:in-page fetch 到 api.thinknova.top 在**内置浏览器**里被拦成 `{}`。**✅ 用老板登录态的真 Chrome(claude-in-chrome),fetch 写 top-level await(别用 async IIFE return)可拿真数据**;含 URL/query 的字段被掩成 `[BLOCKED]`,页面内先剔 URL 片段再返回。任务详情 `?payload_only=1` 返回 null → 从任务中心「详情」抽屉 DOM 读。admin 编辑器页内 `textarea.value` 能 parse 到全量 config(API 读 config 返回 undefined 只是显示层掩码)。

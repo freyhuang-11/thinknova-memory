@@ -8,7 +8,7 @@ metadata:
   originSessionId: 5415ca52-b559-4c91-a28d-36c22f0d137f
 ---
 
-> ⚠️ 11-26 审计：部分过时——旧线接口、诊断入口、三道硬校验、字节单位有效；默认片型是 15 秒/5 格/单人画外音/TTS 处理：①08-02「钩子后留白、本格剩余时间保持安静」两处与一.6「对白空档 ≤3 秒」冲突（08-11 本文已查明是死寂根因），标作废；②09-10 两套顺序范式标「旧线 agent 专用」，自家片按一.2；③文首加「自家片口径看 current_film_rules」；④「30 秒不进 agent」「字数窗 60-88」标历史。冲突处一律按 feedback_current_film_rules.md。
+> 本文件只管平台旧线编剧层（接口、硬校验、字节、诊断）。08-02「钩子后留白」、09-10 两套顺序范式只对旧线 agent；数值一律现拉线上。 出片、台词、对外说法一律以 [[feedback-current-film-rules]] 为准。
 
 > 🔴 **本文里出现的一切字数/字节/条数都是当时的历史记录,不是现值。要现值一律现拉线上 config。**(2026-08-27 立)
 
@@ -83,11 +83,6 @@ metadata:
 - `videoTemplate` ⛔**08-11 更正:线上真值 363 字**(旧记的 564字/1501B 已作废)。内容=开场句(多格拼板/单张实拍双分支)+锁首帧+口播节奏+收尾保障。**开场句唯一正确原文(近5天8/8单一字不差,含金标准单)**:「输入图为多格拼板时:开场0.15秒纯黑,黑场后第一帧即第1格完整全屏实拍,单层干净无格线,第1镜1.5秒内切走;输入图为单张实拍时:它就是全片唯一镜头,不加黑场、全程不切镜、cells只取台词。」超 4096 现在是**杀该次尝试**不是静默截断。
 - 老稿存档:`00_规格与参考/ARCHIVE_screenwriter_prompts_0731.json`(11095字46段版,含被删的矛盾条款)。
 
-## ✅ 验收态(07-31 凌晨,双单全项过并已挂进案例库)
-- 口播 `9b3b289f8908`:Luna 1次过、71字、一镜到底30帧零切镜零漂移、静默1.5s → 已回填 beauty_v2_S03_scalp_signature 案例预览。
-- 非口播 `8e6ea1607ed7`:Luna 1次过、74字、食材卖点(芒果/西柚/椰奶)、无CTA强加、画外音零人脸 → 已回填 food_s01_new。
-- 🔴 **标准验收配方**:美业口播 beauty_v2_S03_scalp_signature vs 餐饮非口播 food_s01_new(商品名"头皮深层护理"/"杨枝甘露"),必带 `durationSeconds:15`(07-30 起必填);验收=字数落区间+自然句+口播一镜到底/非口播零人脸+silencedetect 静默<2s+声线逐句变化。
-
 ## 🔴 判读手册(烧验必读)
 - 编剧结果:子任务 `output.source`(text_model=真出稿/local_fallback=旧回退)、`fallbackDiagnostic{code,rawReason}`、`attemptTrace[]`(每次尝试模型+状态;failureReason 落库=技术待办)、台词=`dynamicJson.lines`、声线在 `cells[].line` 的 `[[声线,感情,真人感:...]]`。
 - 🔴 admin 子任务键在 camelCase/snake_case 间摆动,两种都试。
@@ -120,15 +115,6 @@ metadata:
 - **前3秒叠镜修复**:板→第1镜溶解残影,videoTemplate 加「开场第一秒单层干净」硬规+试点案例黑幕 0.5→0.9s(food_s01_new),lock7 实证干净;**473 条整板黑幕是否统一 0.9 等老板拍板**。
 - **30 秒真相**:现行=单段路径(video_10s+durationSeconds30,484 内部尾帧接段→一份15秒稿念两遍);`video_30s_compound` 三段路径**被后端停用**(422「不再支持」)——`promptComposer.durationPolicies` 有 10/15/30_compound 分时长策略(技术留的结构!),30_compound 的 videoPrompt/assemblyPrompt 我已填好(三段式:钩子/卖点/信任CTA,双写),**等技术重新打开该路径或给 lineValidation 分时长档**。
 - 其它:referencePolicyByDuration 10/15/30 全 allowStoryboardCrops:true 已在库;TVC 对客文案=「广告大片(纯画面配乐)」+22条摘要正向说明(不写"无台词");价格双层=模型表(计费,已对齐)+前台显示价(第三存储点,待白天开模型弹窗查「定价JSON」框);484 能力JSON多参未动(等 grok 结论,现无意义)。
-
-## ⏳ 残留(07-31 03:00)
-1. ✅ **三锁双参已验通(db787156c4c0,老板实看人像锁住+我复核纠错)**:人物(3858)+场景(3859)双参**在生图阶段进管线**(image 子任务 `input.images` 带 role:person/scene,image_to_image 画板)→ 板按参考画 → 裁格进 grok = 锁经板链路生效。⚠️ 我曾只查视频子任务看到 1 张就误判"没进管线"——**教训:用户参考图注入点在生图阶段,视频阶段只喂板/裁格是设计;查参考图进没进要看 image 子任务的 `input.images[].role`**。唯一余问(问技术一句话):模型表 maxRef=2 是否意图让 i2v 阶段直收 2 张(现运行时 `_reference_image_limit=1`)。
-2. KB8 首帧裁切失败原因(技术)、attemptTrace.failureReason 落库(技术)、编剧结果记统计值(技术)。
-3. 30 秒上线:lineValidation 分时长档+编剧 30s 能力。
-4. 7 片型烧验(编剧修好后成本最低,可与案例预览回填流水线合一:烧→验→OSS→previewVideoUrl 回填,今晚双单已跑通该链)。
-5. 价格三口径、「10秒短视频」标签、藏 platform 组(技术/前端)。
-
-关联 [[project-thinknova-0729-byte-surgery]] [[project-thinknova-0729-koubo-defect]] [[reference-thinknova-prompt-architecture]] [[reference-thinknova-option-scene-rules]]
 
 ## 🔴🔴 08-11 全局 systemPrompt 手术(老板批准"全局都可以扫,台词联系到所有内容")
 现值 **3983 字**(改前 3988,净减 5)。改动六项,PUT code0 回读逐项 verified:

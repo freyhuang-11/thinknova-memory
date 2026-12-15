@@ -8,8 +8,7 @@ metadata:
   modified: 2026-08-11T15:42:25.093Z
 ---
 
-> ⚠️ 11-26 审计：部分过时——接口、建单配方、csrf、OSS、积分换算大部分有效；有 4 处冲突 处理：①「09-23 WhatsApp 怎么读怎么回」整节标「11-14 已停」，而且和 whatsapp_ops 的入口说法矛盾；②「09-20 FB 投流实操坑」「09-23 FB 素材脚本」两节标已停；③「现场收照片→当天出片」改成「线上收资料、远程出片」（11-22）；④「地址一律不写」限定虚构店，客户店报店名 + 位置（一.4）。冲突处一律按 feedback_current_film_rules.md。
-
+> WhatsApp 11-14 停、FB 投流已暂停，相关做法移到归档。
 
 ThinkNova 实体店双Agent的固定坐标(配合 [[project-thinknova-offline-agents]])。
 
@@ -282,18 +281,6 @@ ThinkNova 实体店双Agent的固定坐标(配合 [[project-thinknova-offline-ag
 - 🔴 **编剧 systemPrompt 现行 4052 字,已超 4000 硬顶**(09-20 快照,现拉为准;旧记 ~3460 作废)。全文快照 `D:\SamsoData\Downloads\sysprompt_live_0920.txt`。**人称按场景号定**(S01 第三人称不出现「我」;S05/S11 用「我」;S06 店主第一人称;S02 顾客视角),⛔ 加全局「用你」会与 S05/S06/S11 互搏。S01 规则写的是中文「我」,英文 our/we 不被视为「我」——若要修,场景内改「不出现我/我们/we/our」并先挤字。
 - `opsEditable.screenwriter.systemPrompt` 为空、`masterPipeline.scriptwriter.systemPrompt` 为空 ⇒ **`promptComposer.screenwriter.systemPrompt` 是唯一生效层,不需双写**(09-20 实拉)。
 
-## 🔴 2026-09-20 晚 · FB 投流实操坑(Ads Manager,老板号 act=1609942062943261)
-- **Ads Manager 编辑页极重**:claude-in-chrome 在上面 10 分钟卡死 3 次(45s 超时);**Escape 键会弹「发布草稿内容?」**——⛔ 一律点「关闭」;草稿自动保存,卡死就 navigate 回 `adsets/edit/standalone?act=…&selected_campaign_ids=…` 重载。改名用 click+ctrl+a+type,form_input 对 combobox 不生效。
-- **消息目标 WhatsApp 需主页先绑号**(要验证码 → 老板做);**新加坡投放需「已验证广告主+付费方」+ 区域受监管类别 `SINGAPORE_UNIVERSAL (#3858550)`**;账户还有「确认账户信息」黄条。三件全归老板。
-- 地域搜索框输中文/英文区域名只匹配商户地点,**区域组要走「浏览」或逐国输英文国名**。
-- **Ad Library 可比样本**:GeekFix Larkin(手机维修,Malay 文案,wasap.click CTA,2025-10 起投 11 个月)—— 本地小店跑得久的广告=本地语言+一个具体承诺+WhatsApp 直达。
-- **S$50 只回答「有没有人来」**:S$10/天÷3 素材,Meta 数小时内压到 1–2 个;⛔ 复盘不许说「画面版赢了」。
-- **素材口径**:CTA `Your first video free`(`First one free` 印在食物上会读成第一份菜免费;同一广告组只用一句承诺);海报线底图顶部自带标题 → 叠字 `--anchor top`;海报线 offer 也会烧成图上文字,⛔ 店况类不进 offer;花店底图出欧洲风(受众不贴)这轮不用。
-- **海报线建单**:`businessScenario` = 动作 id 且须与案例 `sceneIds` 配对(S01→new_item / S03→bestseller / S17→website_hero),`industryId` 前台大类;**`reference-cases?industryId=` 过滤不生效**(全库分页 50/页),⛔ 拿第一条就烧(09-20 风水案例事故,2 张作废)。出图约 60–95 秒 / 6 积分,落盘是 `.png`。
-
-- **09-20 深夜实证·海报线 offer 只能单句**：offer 写成三个分句（`No filming, no editor. Type what you sell, get a video. First one free.`）连烧两个不同案例都被渲染成头尾残句 `No filming , get a video. First one free.`；单句版 `A new video for your shop every day. Made in 5 minutes. First one free.` 一次过（task_29fc00ec4a97，花店 S01）。口径：**海报线 offer ≤ 3 短句、每句 ≤ 8 词、不用逗号从句**。另：S17 website_hero 类案例本身设计为「无文字」，要出带字海报别选它。
-
-
 ## 2026-09-22 · 前台功能卡的名称/描述真值在哪（改名必看）
 - **前台真值接口（公开、无需登录）**：`GET https://api.thinknova.top/api/v1/agents` → `data.items[]`，字段含 `name_zh/name_en/name/description/caption_zh|en|ja|ko/web_path/icon/cover_url/sort_order`。⚠️ 该接口按 Accept-Language 只回部分 caption。
 - **写入处（admin）**：`PUT /admin/api/v1/agents/{code}`，body `{name_zh, name_en, metadata}`。多语言全在 `metadata` 里：
@@ -325,35 +312,6 @@ ThinkNova 实体店双Agent的固定坐标(配合 [[project-thinknova-offline-ag
 - 术语表全文：`03_工作台\术语表_平台界面八语_2026-09-23.md`
 
 
-## 2026-09-23 · 🔴🔴🔴 WhatsApp 怎么读怎么回（⛔ 别再让老板去授权扩展）
-
-### 走 Meta Business Suite 收件箱，不走 web.whatsapp.com
-- 🔴 Chrome 扩展**对 `web.whatsapp.com` 没有站点权限**（`get_page_text` 报 "Extension manifest must request permission"），而且那个标签页渲染器经常冻住（CDP 30-45 秒超时）。
-- ✅ **`business.facebook.com/latest/inbox/all?...&thread_type=WEC_MESSAGE` 是通的**，WhatsApp 会话全在里面，能读能回。
-- ⇒ ⛔ **不要再跟老板说「你去给扩展授权」** —— 09-23 因为这个被骂「扩展我给过你了啊」。
-
-### 发消息的可靠流程（栽过三次才摸出来）
-每个会话**四步，分开四次调用**，⛔ 不要在同一个 batch 里切会话：
-1. `find` 会话行 → **按坐标点**（`ref` 点 `presentation` 元素经常不生效）
-2. 等 6-7 秒 → **截图确认右侧联系人面板换人了**（URL 里 `selected_item_id` 会变；没变 = 没切过去）
-3. 点输入框 → `type` → **截图确认文字真进去了**（React 受控组件，`type` 有时进不去）
-4. 点「发送」→ 等 5 秒 → **`document.body.innerText.includes(消息前缀)` 验证真发出去了**
-
-### 三个坑
-- 🔴 **渲染器冻住时 `type` 会把非 ASCII 打坏**：越南语 `Đây là link` 变成 `ĐâàéạấàààẳĐăýễíặđể…`（只剩声调符号）。⇒ **打完必须截图/zoom 看一眼**，坏了就 `ctrl+a` + `Delete` 重打。渲染器正常时越南语是好的。
-- 🔴 `ctrl+a` 单独按**不清空**，要 `ctrl+a` 然后 `Delete` 两步。
-- 🔴 `execCommand('insertText')` 和 React 原生 setter **都进不去**那个 Lexical 编辑器，只能用 `computer type`。
-
-### 🔴 链接必须带 `https://`
-WhatsApp 只把**带协议头**的当可点链接。写 `thinknova.top` 是纯文字，客户要手打。
-⇒ 所有对外消息一律写 `https://thinknova.top`。
-⇒ 老板 09-23 定：**引导到首页，⛔ 不是注册页。**
-
-### 兜底话术撞上就得人工接
-`Thanks for reaching out! I'll ask a representative to respond.` 是 Meta 硬编码，指示改不掉。
-**撞了这句的会话 AI 从此不再跟进** ⇒ 必须人工接管。09-23 有两个客户因此被晾了半天到两天。
-
-
 ## 2026-09-23 · 🔴🔴 转化断点实测（⛔ 别再凭推理编根因）
 
 ### 一、`thinknova.top` 间歇性 502（Meta 抓取器视角）
@@ -379,40 +337,6 @@ WhatsApp 只把**带协议头**的当可点链接。写 `thinknova.top` 是纯�
 ### 五、⛔ 一条作废
 「`thinknova.top/en` 路由 404 要修」**是我报错的**。英文就住根路径（Nuxt `prefix_except_default`），`/` 返回 200 且 `<html lang="en-US">`。**这不是 bug。**
 
-
-## 2026-09-23 · 🔴 FB 广告素材：**有脚本就用脚本**（老板批过）
-
-老板原话：「广告素材你有脚本你还做成这样？」
-—— 我当时只拿 ffmpeg 把旧视频裁了个比例就交，**跳过了整个素材生成层**。
-
-### 三个脚本的分工（`03_工作台\FB广告图\`）
-| 脚本 | 干什么 |
-|---|---|
-| `_ads.py` | 纯色底 + 排版的广告图（**已降级为对照组**，⛔ 别删） |
-| **`_ads_photo.py`** | 🔴 **投流主线**：海报线/成片底图 + 精确叠字。老板 09-20「为什么我们投流的图片那么素…我们有自己的生图工具」 |
-| `make_single.py` | 只是把视频拆单语+裁比例，**不是素材生成** |
-
-### `_ads_photo.py` 的三层分工（照抄它自己的文件头）
-**画面感来自生图 · 文字精度来自排版 · 品牌风险靠质检**
-- 标题 ≤6 词；自动量**文字覆盖区像素与字色的 WCAG 对比比**（大字 3:1 / 正文 4.5:1），不够自动加深压暗层
-- ⚠️ **裁切必须人眼看**（脚本自己写的）：居中裁可能切掉半个人
-
-用法：`python _ads_photo.py 底图.jpg --code P-XX [--anchor top|center|bottom]`
-
-### 09-23 新增的单语 code（⛔ 没动原有四条英文）
-`P-ID1` Satu baris. Satu video. / `P-ID2` Toko kamu, videonya jadi sendiri. / `P-MS1`（马来语）
-另加 `EYEBROW` 查表（顶部小字按语言走），默认仍是英文 `IF YOU RUN A SHOP`。
-备份 `_ads_photo.py.bak_0923`。
-
-### 🔴 底图不用烧单
-**从已验过零印刷面的成片里抽帧**即可（`ffmpeg -ss T -frames:v 1`）。
-09-23 用的是 `可变性版_0922/src/id_task_f0160cec8425.mp4` 的 13.6 秒帧（有人、有成品、有情绪）。
-⚠️ 4:5 居中裁正好把脸切掉 ⇒ **没有 AI 人脸风险**，和数据最好的 B1「裁切脸」是同一路子。
-
-### ⚠️ 未解决
-老板说「我让你重新做 fb 广告视频是你昨天做的 fb 视频的脚本，你是不是丢记忆了」。
-我搜遍 09-22 前后只找到 `可变性版_0922/_烧单记录与验片脚本.md`（那是**建单参数**不是分镜稿）。
-**已问老板要关键词，⛔ 没猜。**
 
 ## 2026-09-27 · 给用户加积分（老板截图指路）
 - 后台 `admin.thinknova.top` → 左栏「总览 → 用户」→ 右上「按用户 ID 或邮箱搜索」找到人 → 该行「操作」列点 **「调整积分」**（同列还有「详情」「大使」）。列表可见「可用 / 冻结 / 创建时间 / 邀请码 / 推广大使」。

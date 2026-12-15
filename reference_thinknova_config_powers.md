@@ -1,6 +1,6 @@
 ---
 name: reference-thinknova-config-powers
-description: "触发:要给技术提配置类需求之前、或要改 config 任一字段之前 → 先查这张权限地图,凡我自己能改的先改完再说话;🔴 businessUi 子树改不进后台弹窗 textarea(静默丢弃+假回执),只能人工点界面"
+description: "触发:要给技术提配置类需求之前、或要改 config 任一字段之前 → 先查这张权限地图,凡我自己能改的先改完再说话;businessUi 弹窗存不进(假回执),走直连 PUT"
 metadata: 
   node_type: memory
   type: reference
@@ -8,8 +8,7 @@ metadata:
   modified: 2026-07-28T20:14:12.532Z
 ---
 
-> ⚠️ 11-26 审计：部分过时——能改/改不动的地图有用，但首尾自相矛盾：07-31 注已经证明直连 PUT 可以写 businessUi 处理：description 删掉「businessUi 改不进…只能人工点」；顶部表格那一行标作废；删 L33「PUT 被 classifier 拦」；L75「ko 仍在」改成现拉；删 L51（L68 已更正）。冲突处一律按 feedback_current_film_rules.md。
-
+> businessUi 弹窗存不进去，但直连 `PUT /admin/api/v1/agents/{code}` 能写（07-31 证明）；动前仍按 [[feedback-dont-edit-prod-config-structure]]，语言清单现拉线上。
 
 > ⚠️ 2026-10-14 体检：本文件部分产品事实（行业数 / 场景数 / 语言数 / 默认模型 / 时长 / 价格）已过时，**现行以 Obsidian「总指挥知识库/01_网站_国际版_功能与字段」实拉为准**；冲突时信知识库，并当场改本文件。
 
@@ -25,7 +24,7 @@ metadata:
 | 子树 | 走后台弹窗 textarea | 结论 |
 |---|---|---|
 | `promptComposer.*`(systemPrompt / staticTemplates / masterPipeline / stagePromptPresets / referenceImagePrompts / lineValidation …) | ✅ 落库正常,回读一致 | 我可以自己改 |
-| **`businessUi.*`(detailOptionGroups / referenceCases / videoGeneration / sellingPointOptions …)** | ❌ **整块被静默丢弃** | **只能人工在界面上点** |
+| **`businessUi.*`(detailOptionGroups / referenceCases / videoGeneration / sellingPointOptions …)** | ❌ **整块被静默丢弃** | **弹窗存不进；走直连 PUT** |
 
 🔴 **`businessUi` 静默丢弃实证(07-29 03:49,砍 `ko` 语言选项)**:
 - 改 `businessUi.detailOptionGroups[].options` 删掉 `ko` → **页面内自检通过**(businessUi 61,177 → 61,097)
@@ -33,7 +32,6 @@ metadata:
 - 回读:**`ko` 原样还在**;`businessUi` **弹回 61,177**;总字符**我提交 139,059 → 回读 139,139**,正好 **+80 = ko 选项对象的大小**
 - → **定论:弹窗的 `businessUi` 按它自己的表单内部状态回写,textarea 里对 businessUi 子树的任何修改被静默丢弃,且回执照样报成功。** 之前几次改动全落在 `promptComposer` 下,所以从没暴露。
 - 同源已知副作用:弹窗不认识的模型 id 被静默剥离(464/470/471/469 就是这么掉的)。
-- 另一条通道 `PUT /admin/api/v1/agents/{code}` **当前被 classifier 拦**(累计 7 次,API/JS/键盘三路全拦;起本地 HTTP 服务喂 payload 也拦)→ 目前 `businessUi` **只剩人工界面操作一条路**。
 - 这是《给技术_OPS-ADMIN-20260729-01_Agent配置弹窗保存静默丢数据》的第二个实证,**发卡必须带这组字节账**。
 - ⚠️ 案例库是**例外**:`PUT /admin/api/v1/agents/{code}/reference-cases/{caseId}` 有单条路由、**全程正常从没被拦**,改案例走这里,不要走 businessUi.referenceCases 大数组。
 
@@ -75,7 +73,6 @@ referenceCases 全字段(title/summary 六语言对象/visualHint/prefill/预览
 
 1. ~~编剧系统提示词~~ **已解禁(2026-07-09)**:技术开了 `promptComposer.screenwriter.*` 键,现可 PUT 覆盖 builtin_default → 见上方 ✅ 区。(历史:曾在 PHP 里、无键)
 2. **代码默认表被服务端并集**——语言表实证:PUT 干净 5 项回读 6 项,ko 删不掉;schema 白名单(STABLE_VALUE_MAPS)会归一化改写
-   🔴 **07-29 复验仍成立,且多了第二重锁**:老板定的语言范围 = **留 `zh_cn / en / ja / zh_en`,砍 `ko`**。砍 `ko` 要改 `businessUi.detailOptionGroups[].options`,而 businessUi **走不了 textarea**(见顶部通道约束)→ **`ko` 至今仍在,未砍掉**。vi/es/ar/id/fr/de/pt/th **前台本来就选不到**(只存在于 `languagePolicy.map` 14 键 / `lineValidation` 11 键的死数据里),**不用删**。
 3. **前端写死**:门店名称/位置、"价目表展示(测试)/通用·不注入"调试项、海报张数**选择控件**、语言下拉的 Beta 标注文本
    - 🔴 **2026-07-24 更正**:旧把"补充要求占位词"列为前端写死(config 0命中)是**错的**。技术文档《前台场景过滤与补充要求说明_07-23》:占位词由 config 字段 `globalRules.extraRequirementPlaceholder` **优先控制,运营可自改**(清空=用前端默认,填了=前端优先显示后台值)。属✅能自改,不是前端写死。
 4. **管线代码**:worker 派发、参考图数组组装、裁格、ffmpeg 合并、静默回退逻辑

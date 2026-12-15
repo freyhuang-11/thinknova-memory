@@ -8,8 +8,7 @@ metadata:
   modified: 2026-10-19T09:25:29.847Z
 ---
 
-> ⚠️ 11-26 审计：部分过时——提示词能管的自己改，对旧线仍成立；和 11-26「客户成片问题单独文档给技术」「69 号 MCP 规则由技术改」有交叉 处理：加例外：MCP/客户 AI 规则文本由技术维护，照写编号文档（69/71 号），回执直接回复；「grok 4096B」改成「按模型现拉」。冲突处一律按 feedback_current_film_rules.md。
-
+> 范围：我们自己后台的提示词。客户 AI 用的工具包规则文本由技术维护，改动照 [[feedback-tech-requests-one-at-a-time]] 发技术。
 
 成片里出的效果问题，只要发给模型的文字能影响，就是我的活，自己改提示词、自己烧单验，⛔ 推给技术或写成「模型做不到」。技术只管流程类：超时、截短、交付校验、封面、响度、重试。
 
@@ -17,5 +16,5 @@ metadata:
 
 **How to apply:**
 - 先把发给模型的最终文本拉出来（admin task 详情 `plan.videoPrompt.imageToVideoPrompt` + `imageToVideoStageStaticPrompt`），逐句找是哪句把模型带偏了，再改模板（`staticTemplates.videoTemplate`、`stagePromptPresets.image_to_video.prompt`，config 和 stored_config、opsEditable 一起改）。
-- 改公共模板 = 影响所有案例：写成条件句（「多人对戏时…」），单人口播不受影响；改前量最长那单的字节（grok 硬上限 4096B）。
-- 下「模型做不到」的结论之前，先把提示词变量做满再烧单。相关 [[feedback-prompt-change-hard-rules]] [[project-thinknova-short-drama]] [[feedback-tech-list-only-actionable]]
+- 改公共模板 = 影响所有案例：写成条件句（「多人对戏时…」），单人口播不受影响；改前量最长那单的字节（上限按模型现拉）。
+- 下「模型做不到」的结论之前，先把提示词变量做满再烧单。相关 [[feedback-prompt-change-hard-rules]] [[project-thinknova-short-drama]] [[feedback-tech-requests-one-at-a-time]]

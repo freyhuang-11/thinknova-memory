@@ -18,17 +18,15 @@
 | 动视频工作台/长视频拼接(新管线,与旧线隔离) | 🔴 [[reference-thinknova-video-studio]] |
 | 动片型/案例库/场景表 | [[project-thinknova-film-types]] ／ 短剧（S08）→ [详](project_thinknova_short_drama.md) |
 | 改任何提示词(编剧/识图/画面风格/案例) | 🔴 [[feedback-prompt-conflict-and-hard-checks]] — 先扫互搏、认硬校验、opsEditable 双写 |
-| 动字幕/画面文字口径 | 🔴 [[feedback-current-film-rules]] |
 | 下「前台有没有X」的结论 | [[reference-thinknova-frontend-truth]] |
 | 建案例 | [[feedback-case-low-coupling]] |
-| 动海报场景/案例/styleRule | [[project-thinknova-poster-scene-revamp]] |
-| 海报出问题 | [[project-thinknova-poster-scene-revamp]] |
+| 动海报场景/案例/styleRule、海报出问题 | [[project-thinknova-poster-scene-revamp]] |
 | 动输出语言 | [[project-thinknova-sea-languages]] |
 | **用哪个 skill / 发布跑哪个脚本** | 🔴 [[reference-skills-routing]] |
 | **下方向判断 / 给老板拍板 / 否掉一条老规矩** | 🔴 先跑 `steelman` → [[feedback-thinking-protocol]] |
 | YouTube 上传 / GSC / 教程页 | 🔴 → [[project-thinknova-guide-multilang]] |
 | 接国内营销线的活 / 周日档·周一档 | 🔴 send_message 到「THINK NOVA marketing」→ [详](feedback_reach_sibling_sessions.md)；只给主题/受众/约束 → [详](feedback_brief_marketing_what_not_how.md) + [[feedback-boss-rulings]] |
-| 技术发来新文档 / 国内版协作 / 说「技术没回信」 | 没回信先查垃圾箱 → [详](feedback_gmail_spam_blind_spot.md)；国内版 → [详](reference_agent_md_repo.md)；归档技术侧文档；🔴🔴 老板转来=已部署，当场线上核；🔴 技术回执 → 核完直接回复漏改（11-26 授权）；老板正在聊的事聊完再发 |
+| 技术来信 / 给技术发东西 / 国内版 | 🔴 [发技术的规矩](feedback_tech_requests_one_at_a_time.md)（老板正在聊的聊完再发）；回执 → 线上核完直接回信写漏改；新文档当天归档；老板转来=已部署；没回信 → [垃圾箱](feedback_gmail_spam_blind_spot.md)；[国内版](feedback_domestic_vs_intl_tech_flow.md) |
 | 接「上次的活」 / 给海外 Codex 同步素材 | [[feedback-parallel-sessions-check-first]] ／ 素材走老板 Drive 同步文件夹 → [详](reference_drive_sync_overseas.md) |
 | 战略台 / 任务清单 / 活动进日历 | 🔴 [战略台](reference_strategy_dashboard.md)；[周一活动扫描](feedback_weekly_event_scan.md) |
 | 定时任务 / 心跳频率 ／ 开重活前看内存 | 🔴 [[feedback-heartbeat-not-cron]] — `7 * * * *`；重启先重建 ／ 提交余量 → [详](feedback_memory_commit_headroom.md) |
@@ -39,8 +37,8 @@
 | **转述子 agent 结论 / 下根因** | 🔴🔴🔴 [自己核一遍再报](feedback_verify_before_relaying.md) |
 | 烧 agent/海报线单、写 offer/sellingPoints | 🔴 [[reference-thinknova-paths]] 09-19/09-20 段 — 输入侧红线·海报线建单配对 |
 | **找对标 / 拆爆款** | 🔴🔴 [对标工具链](reference_benchmark_toolchain.md) — ⛔ 重装 yt-dlp |
-| 流量少的平台怎么试 / MCP 可发现性 | 🔴 每条 24h+48h 看数调下一条 → [详](feedback_low_traffic_24h_48h_iterate.md) |
-| **出片 / 审片 / 对外内容 / 客户 MCP 规则 / 客户安装搭建** | 🔴🔴🔴 [现行出片口径](feedback_current_film_rules.md)（唯一权威：七条 + 一 b 12-01 合并版 + 审片 + 作废表）；原话 → [[feedback-boss-rulings]] |
+| 定下一批内容 / 流量少怎么试 | 🔴 [先分析再做 + 交片自审](feedback_content_weekly_and_self_check.md)；每条 24h+48h 看数调下一条 → [详](feedback_low_traffic_24h_48h_iterate.md) |
+| **出片 / 审片 / 排期 / 对外说法 / 客户 MCP 规则 / 客户安装** | 🔴🔴🔴 [现行口径](feedback_current_film_rules.md)（唯一权威，12-16 重写）；原话 → [[feedback-boss-rulings]] |
 
 ## 🔴🔴🔴 L-1 · 唯一入口:[行动闸门](feedback_action_gates.md)
 六道闸依次过:**闸0 三件套** → 现状源 → 字节账 → 爆炸半径 → attemptCount → 单条验证+老板过目才铺开（平台配置 / 花钱这类；自家内容风格自己定，11-24）。
@@ -93,10 +91,9 @@
 # 用户与沟通
 - 🔴 [AgentMemoryVault](reference_agent_memory_vault.md) — 开工 pull,收工只 add 自己的并验远端
 - [用户画像](user_profile.md) ／ [签约主体](reference_company_entity.md)
-- 🔴🔴🔴 [老板正在聊的事，聊完再发技术](feedback_finish_talking_before_sending_tech.md)
 - 🔴🔴🔴 [心跳每拍读 Muse 共用待办表新行](feedback_read_muse_sheet_every_beat.md) — 老板口述经 Muse 交代给总指挥；用 download_file_content 导 csv 读全表
 - 🔴🔴🔴 [回复老板一律中文](feedback_reply_in_chinese.md) — 含工具调用之间的每一句进度说明
-- 🔴 [Yiping 课程 40%](project_course_promoter_yiping.md)／🔴🔴 [只定规矩不下场](feedback_commander_sets_rules_lines_execute.md)／[技术汇一份](feedback_tech_requests_one_at_a_time.md)／[营销线成片先给我审](feedback_current_film_rules.md)／[已发冻结](feedback_tech_doc_checklist.md)／[海报生图](feedback_poster_use_generated_image.md)
+- 🔴 [Yiping 课程 40%](project_course_promoter_yiping.md)／[课程现状](project_course_1121_status.md)／🔴🔴 [只定规矩不下场](feedback_commander_sets_rules_lines_execute.md)／[海报生图](feedback_poster_use_generated_image.md)
 - 🔴🔴🔴 [⛔ import 一次性脚本借函数](feedback_no_import_scripts_for_functions.md) — 要用就复制函数
 - 🔴🔴 [⛔ 一直新开 Chrome](feedback_chrome_no_new_window.md) — 先看已有标签再用；没有 Claude 标签组时只开 1 个并一直复用
 - 🔴🔴🔴 [文件放哪](feedback_file_placement.md) — 桌面=`D:\SamsoData\Desktop`；只放成片/成图；视频当场 SendUserFile → [详](feedback_send_videos_in_chat.md)
@@ -105,31 +102,29 @@
 
 ### 动手前必背
 - 🔴🔴🔴 [编剧层现状源](project_thinknova_0729_screenwriter_stack.md) — 动编剧/长度/台词/烧验第 0 步;`lineValidation`=全片总计、且校验的是剥掉声线外壳后的字数
-- 🔴🔴 [商家端=前台真值](reference_thinknova_frontend_truth.md) / [技术文档索引](reference_thinknova_tech_docs_index.md) / [模型台账](reference_thinknova_multiref_model.md)
+- 🔴🔴 [技术文档索引](reference_thinknova_tech_docs_index.md) / [模型台账](reference_thinknova_multiref_model.md)
 - 🔴🔴 [提示词字段读取图](reference_thinknova_prompt_fields.md) / [场景·选项·案例写入路由](reference_thinknova_option_scene_rules.md)
 - 🔴 [两条管线](reference_thinknova_pipeline_flow.md) / [提示词架构](reference_thinknova_prompt_architecture.md) / [Grok 红线](reference_grok_content_policy.md) / [权限地图](reference_thinknova_config_powers.md) / [路径](reference_thinknova_paths.md)
 
 ### 现行状态(索引只写「什么时候看哪个」,事实在文件里)
 - 🔴🔴🔴 [国内营销线](project_thinknova_marketing.md)(主战场;出稿跑 `_check_*.py`) ／ [发布与渲染的坑](reference_publish_ops_gotchas.md) ／ [出镜头](reference_studio_shots_for_marketing.md) ／ [小红书](project_thinknova_xhs_line.md)
-- 🔴🔴🔴 [片型+案例库](project_thinknova_film_types.md) ／ [视频线与海报线是两套表](reference_thinknova_option_scene_rules.md) — **条数一律现拉线上**
-- 🔴🔴🔴 [视频链定稿](project_thinknova_language_pack_rollout.md) + [双模型/多参](reference_thinknova_multiref_model.md) — 动 grok/参考图/负面词前必读
-- 🔴 [海报线 · 场景改造](project_thinknova_poster_scene_revamp.md) — 09-01 已移交总指挥
-- 🔴 [配乐工具链](reference_audio_toolkit.md) ／ 🔴🔴🔴 [客户 AI 出片质量](project_customer_toolkit_quality.md) — 动工具包/客户 AI 规矩前必读；[实测线](project_customer_test_line_1110.md)
-- 🔴🔴 [东南亚语言](project_thinknova_sea_languages.md) / [定价+大使](project_thinknova_pricing_ambassador.md)
+- 🔴🔴🔴 [客户 AI 出片质量](project_customer_toolkit_quality.md) — 动工具包/客户 AI 规矩前必读；[实测线](project_customer_test_line_1110.md) ／ [配乐工具](reference_audio_toolkit.md) ／ [配音（只给旁白长片和教程）](reference_voice_clone_pipeline.md)
+- 🔴🔴 [内部成本 / 积分 / 大使佣金](project_thinknova_pricing_ambassador.md)（对外报价看现行口径第三节）
 - 🔴🔴🔴 后台接口在 `api.thinknova.top` 同源页跑 fetch（cookie 鉴权）→ [详](reference_thinknova_paths.md)
 - 🔴 任务总表 → `03_工作台\任务总表_总指挥.md`
+- 按需查：[博客](reference_thinknova_blog_ops.md) / [首页灵感库](reference_thinknova_home_inspiration_library.md) / [扫码发布](reference_thinknova_publish_schemes.md) / [取证接口](project_thinknova_storyboard_test.md) / [旧线 Agent](project_thinknova_offline_agents.md) / [HyperFrames 坑](reference_hyperframes_production.md) / [抖音封面](reference_douyin_cover_benchmark.md) / [文案 skill 库](reference_content_skills_dbskill_agentmotion.md)
 
 ### 内容与产品规矩
-- [零动脑](feedback_thinknova_zero_brain_northstar.md) / [不做合规](feedback_thinknova_content_not_compliance.md) / [烧单分工](feedback_thinknova_burn_division.md) / [烧单上限（旧，每天出片按 current_film_rules）](feedback_burn_budget_weekly_cap.md)
+- [零动脑](feedback_thinknova_zero_brain_northstar.md) / [不做合规](feedback_thinknova_content_not_compliance.md) / [烧单分工](feedback_thinknova_burn_division.md) / [花积分上限](feedback_burn_budget_weekly_cap.md) / [案例双查](feedback_case_gap_dual_check.md)
 - 🔴🔴 [案例一律低耦合](feedback_case_low_coupling.md) — 建案例前必读,新建必过 3 条自检
-- 🔴🔴 验收四铁律 → [详](feedback_evidence_standard.md)
 
 # 商务与融资
-- 🔴🔴🔴 [邮件线](project_overseas_email_outreach.md) — 每天 150 封均匀发；退信率 >15% 自动写 STOP 停发，解除要老板定
-- 🔴🔴 [投资人线](project_thinknova_investor_plan.md) — 谈融资前必读，内部件不外发
+- 🔴🔴🔴 [邮件线](project_overseas_email_outreach.md) — 现在停发（STOP），重开只有老板能定
+- 🔴🔴 [商业计划书 / 投资人线](project_thinknova_investor_plan.md) — 谈之前必读，内部件不外发 ／ [活动线](project_thinknova_sg_events.md) ／ [对标 quantv](reference_competitor_quantv_playbook.md)
 
 # 其他
 - 🔴🔴 入口=本机 `README_从这里开始.md`+Obsidian「① 从这里开始」;归档=移动不删
 - [数据路线 11-22](project_thinknova_data_strategy_1122.md) — 改计划书 / 隐私协议前必读
+- 休眠或私事：[Compass](project_compass.md) / [鞋包提案](project_sg_footwear_proposal.md) / [数学课](project_kid_math_tutoring.md)·[路线](reference_kid_math_roadmap.md)
 - [直播口径（直播已暂停）](feedback_livestream_positioning.md) ／ [占电脑的活 02:00 后](feedback_boss_computer_and_review.md)
 - [活动报名我来填](feedback_event_registration_i_fill.md) — 免费报名表直接填交；成功后记日历 + 待办表通知 Muse；收费 / 建账号 / 验证码停下报老板
