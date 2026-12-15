@@ -36,3 +36,4 @@ metadata:
 - X、Facebook：自家片都排。LinkedIn：⛔ 贴店铺片；发和公司相关的图文观察、个人观点，以企业家（Frey）身份运营。
 - 🔴 周一 Drive「逐条回文件状态」12-14 起只问本机「海外发布线」会话，直接发会话消息，不再写 vault 信箱、不再问 Codex（总指挥 12-14 10:5x 定，依据老板 12-13 把海外发布全交给它）。定时任务 f764c4d1 的提示词里第 ①③ 步还写着信箱，按这条做；12-22 前重建定时时把提示词一起改掉。归档仍是移动不删，说「还要用」的不动。
 - 12-14 实测：Drive 连接器 update_file 只能移它自己 create_file 建的文件；从 Chrome 拖进去的会报「OAuth scopes do not allow moving this file」（search 结果里 canMoveItemWithinDrive 是 false 的就是这类）。这类要移只能在 Drive 网页里移（夜窗 02:00 后），移完用连接器 search parentId 回读核对。
+- 12-15 实测：连接器移不动的文件可以在 Drive 网页移：打开 drive.google.com/file/d/<文件 ID>/view，对过文件名 → 点标题右边的「移动」小图标 → 双击 ThinkNova_海外营销同步 → 点「99_归档」那一行右边的「移动」（⛔ 点右下角的「移动」，那是移到当前这一层）→ 用连接器 get_file_metadata 回读上级目录。
