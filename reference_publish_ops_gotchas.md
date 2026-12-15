@@ -131,3 +131,4 @@ metadata:
 - rednote publish.py --dry 填完不退出（留浏览器给人看），外面要套 timeout；超时杀掉时日志会写「Page crashed」，那是被杀，不是出错，线上不留东西。正式跑完若「列表里没读到定时时间」，用 _night_read.py 看卡片行「定时发布 / 日期」核。
 - _gsc_inspect.py 60 页要跑 7 分钟左右，输出重定向时加 python -u，timeout 给 900。
 - 写稿（12-13 晚）：自查表 = 03_工作台/对标_AI剧情片_1205/写稿连贯性检查_自家.md（已照 current_film_rules「类型片标准」重排，第六节是作废对照表）。类型片 = 画面上拍出来的荒诞，写实小品算正经片；⛔「卖点只说一次 / 全片一个悬念 / 人物不报店名 / 每条私信 / 荒诞只说不拍」。段长：出片只有 6–10 秒和 15 秒两档，带人脸参考图按 10 秒（总指挥实测，营销线没核过）。
+- **IG 排定时打配文前先查光标**（12-16）：别的会话的 TikTok 空跑盖住了老板的 Chrome，页面变 hidden、截图尺寸从 1118 变 1398、坐标全偏，配文没进输入框，字母触发了 IG 快捷键（弹出通知和快捷键面板）。做法：点配文框后用 JS 查 `visibilityState` 是 visible 且 `activeElement.isContentEditable`，不满足就 throw 让整批停下；提交前的日期 / 配文 / 开关核对照旧（这次就是它拦住的）。开工前先看 _render.lock 和有没有「Chrome for Testing」在跑。
