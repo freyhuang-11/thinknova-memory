@@ -91,7 +91,7 @@
 # 用户与沟通
 - 🔴 [AgentMemoryVault](reference_agent_memory_vault.md) — 开工 pull,收工只 add 自己的并验远端
 - [用户画像](user_profile.md) ／ [签约主体](reference_company_entity.md)
-- 🔴🔴🔴 [心跳每拍读 Muse 共用待办表新行](feedback_read_muse_sheet_every_beat.md) — 老板口述经 Muse 交代给总指挥；用 download_file_content 导 csv 读全表
+- 🔴🔴🔴 [不再和 Muse 对接，用 Duet](feedback_read_muse_sheet_every_beat.md) — 12-16 老板定；⛔ 读写 Muse 表，要老板定的事写进本会话收尾
 - 🔴🔴🔴 [回复老板一律中文](feedback_reply_in_chinese.md) — 含工具调用之间的每一句进度说明
 - 🔴 [Yiping 课程 40%](project_course_promoter_yiping.md)／[课程现状](project_course_1121_status.md)／🔴🔴 [只定规矩不下场](feedback_commander_sets_rules_lines_execute.md)／[海报生图](feedback_poster_use_generated_image.md)
 - 🔴🔴🔴 [⛔ import 一次性脚本借函数](feedback_no_import_scripts_for_functions.md) — 要用就复制函数
@@ -127,4 +127,4 @@
 - [数据路线 11-22](project_thinknova_data_strategy_1122.md) — 改计划书 / 隐私协议前必读
 - 休眠或私事：[Compass](project_compass.md) / [鞋包提案](project_sg_footwear_proposal.md) / [数学课](project_kid_math_tutoring.md)·[路线](reference_kid_math_roadmap.md)
 - [直播口径（直播已暂停）](feedback_livestream_positioning.md) ／ [占电脑的活 02:00 后](feedback_boss_computer_and_review.md)
-- [活动报名我来填](feedback_event_registration_i_fill.md) — 免费报名表直接填交；成功后记日历 + 待办表通知 Muse；收费 / 建账号 / 验证码停下报老板
+- [活动报名我来填](feedback_event_registration_i_fill.md) — 免费报名表直接填交；成功后记日历 + 会话里报老板；收费 / 建账号 / 验证码停下报老板
