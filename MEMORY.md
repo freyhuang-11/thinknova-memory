@@ -108,7 +108,7 @@
 
 ### 现行状态(索引只写「什么时候看哪个」,事实在文件里)
 - 🔴🔴🔴 [国内营销线](project_thinknova_marketing.md)(主战场;出稿跑 `_check_*.py`) ／ [发布与渲染的坑](reference_publish_ops_gotchas.md) ／ [出镜头](reference_studio_shots_for_marketing.md) ／ [小红书](project_thinknova_xhs_line.md)
-- 🔴🔴🔴 [客户 AI 出片质量](project_customer_toolkit_quality.md) — 动工具包/客户 AI 规矩前必读；[实测线](project_customer_test_line_1110.md) ／ [配乐工具](reference_audio_toolkit.md) ／ [配音（只给旁白长片和教程）](reference_voice_clone_pipeline.md)
+- 🔴🔴🔴 [客户 AI 出片质量](project_customer_toolkit_quality.md) — 动工具包/客户 AI 规矩前必读；自家片的改进当天进同步表（现行口径第 0 条）；[实测线](project_customer_test_line_1110.md) ／ [配乐工具](reference_audio_toolkit.md) ／ [配音（只给旁白长片和教程）](reference_voice_clone_pipeline.md)
 - 🔴🔴 [内部成本 / 积分 / 大使佣金](project_thinknova_pricing_ambassador.md)（对外报价看现行口径第三节）
 - 🔴🔴🔴 后台接口在 `api.thinknova.top` 同源页跑 fetch（cookie 鉴权）→ [详](reference_thinknova_paths.md)
 - 🔴 任务总表 → `03_工作台\任务总表_总指挥.md`
