@@ -108,8 +108,7 @@
 
 ### 现行状态(索引只写「什么时候看哪个」,事实在文件里)
 - 🔴🔴🔴 [国内营销线](project_thinknova_marketing.md)(主战场;出稿跑 `_check_*.py`) ／ [发布与渲染的坑](reference_publish_ops_gotchas.md) ／ [出镜头](reference_studio_shots_for_marketing.md) ／ [小红书](project_thinknova_xhs_line.md)
-- 🔴🔴 [Codex 模拟：每步新会话、客户做法问技术](feedback_codex_sim_lean_sessions.md)
-- 🔴🔴🔴 [客户 AI 出片质量](project_customer_toolkit_quality.md) — 动工具包/客户 AI 规矩前必读；自家片的改进当天进同步表（现行口径第 0 条）；[实测线](project_customer_test_line_1110.md) ／ [配乐工具](reference_audio_toolkit.md) ／ [配音（只给旁白长片和教程）](reference_voice_clone_pipeline.md)
+- 🔴🔴🔴 [客户 AI 出片质量](project_customer_toolkit_quality.md) — 动工具包/客户 AI 规矩前必读；自家片的改进当天进同步表（现行口径第 0 条）；[实测线](project_customer_test_line_1110.md)（Codex 模拟每步新会话、客户做法问技术 → [详](feedback_codex_sim_lean_sessions.md)） ／ [配乐工具](reference_audio_toolkit.md) ／ [配音（只给旁白长片和教程）](reference_voice_clone_pipeline.md)
 - 🔴🔴 [内部成本 / 积分 / 大使佣金](project_thinknova_pricing_ambassador.md)（对外报价看现行口径第三节）
 - 🔴🔴🔴 后台接口在 `api.thinknova.top` 同源页跑 fetch（cookie 鉴权）→ [详](reference_thinknova_paths.md)
 - 🔴 任务总表 → `03_工作台\任务总表_总指挥.md`
@@ -126,6 +125,6 @@
 # 其他
 - 🔴🔴 入口=本机 `README_从这里开始.md`+Obsidian「① 从这里开始」;归档=移动不删
 - [数据路线 11-22](project_thinknova_data_strategy_1122.md) — 改计划书 / 隐私协议前必读
-- 休眠或私事：[Compass](project_compass.md) / [鞋包提案](project_sg_footwear_proposal.md) / [数学课](project_kid_math_tutoring.md)·[路线](reference_kid_math_roadmap.md)
+- 休眠：[Compass](project_compass.md)/[鞋包](project_sg_footwear_proposal.md)/[数学课](project_kid_math_tutoring.md)·[路线](reference_kid_math_roadmap.md)
 - [直播口径（直播已暂停）](feedback_livestream_positioning.md) ／ [占电脑的活 02:00 后](feedback_boss_computer_and_review.md)
-- [活动报名我来填](feedback_event_registration_i_fill.md) — 免费报名表直接填交；成功后记日历 + 会话里报老板；收费 / 建账号 / 验证码停下报老板
+- [活动报名我来填](feedback_event_registration_i_fill.md) — 免费表直接交；收费/建号/验证码停下报
