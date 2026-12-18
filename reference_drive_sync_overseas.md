@@ -1,9 +1,15 @@
 ---
 name: reference-drive-sync-overseas
-description: 给海外营销 Codex 同步素材：老板 Google Drive「ThinkNova_海外营销同步」文件夹；文本走 Drive 插件，视频走老板 Chrome 上传（≤10MB）
+description: 给海外发布线交素材：12-19 起不再传 Drive，放本机 海外同步_上传区_1112 后告诉总指挥；下面的 Drive 做法只留作旧记录
 metadata:
   type: reference
 ---
+## 🔴 12-19 现行（老板在营销线亲口，原话见 [[feedback-boss-rulings]] 末尾）
+- 「现在不需要给drive了,我们海外线在我们自己电脑里了」「你通知总指挥就好了」。
+- 做法：海外用的成片（≤10MB 压缩件，英文文件名）放本机 `03_工作台/海外同步_上传区_1112/`，同名英文字幕放 `srt/`，然后给总指挥发一条：文件路径、时长、语言、有无 AI 标注、已查禁语。⛔ 再传 Drive，⛔ 自己直接找海外发布线派活。
+- 「英文版」不是单独做的片：自家片是中文对白 + 画面里烧好的中英双语字幕，海外件 = 同一条片的压缩件改英文文件名 + 一份英文 .srt，不另外渲染、不花积分。
+- 下面各节凡是「传 Drive」「写 vault 信箱」的步骤都停用；周一 Drive 清理还做不做等总指挥定。Drive 上已有的文件不动。
+
 - 文件夹：老板 Drive「ThinkNova_海外营销同步」（id 1yriA9njE8mEPGH7qJAL0kEOyv_bGEkfn），子文件夹「视频」（id 1VkE3MZBKdx8-h39ptx_qU7135kLPQ4MU）。顶层 00_更新说明_YYYY-MM-DD.md 写现行口径和本次新增。
 - 文本或文档：Drive 插件 create_file（textContent，parentId 指文件夹）直接传。
 - 视频：插件要 base64，太大不可行。改用老板 Chrome：先 ffmpeg 压到 <10MB（crf 25、maxrate 3500k）→ 打开文件夹页 → JS 注入一个 input[type=file] → file_upload 传进去 → 在 elementFromPoint(屏幕中下) 上依次 dispatch dragenter / dragover / drop（DataTransfer 带文件），Drive 就会上传。传完用插件 search_files（parentId）核对。（11-05 实测：tab hidden 也能上传成功，input 用 file_upload 塞、DataTransfer 在 elementFromPoint 上 dispatch 三个事件；单次 ≤10MB。）

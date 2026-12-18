@@ -27,7 +27,7 @@
 | YouTube 上传 / GSC / 教程页 | 🔴 → [[project-thinknova-guide-multilang]] |
 | 接国内营销线的活 / 周日档·周一档 | 🔴 send_message 到「THINK NOVA marketing」→ [详](feedback_reach_sibling_sessions.md)；只给主题/受众/约束 → [详](feedback_brief_marketing_what_not_how.md) + [[feedback-boss-rulings]] |
 | 技术来信 / 给技术发东西 / 国内版 | 🔴 [发技术的规矩](feedback_tech_requests_one_at_a_time.md)（老板正在聊的聊完再发）；回执 → 线上核完直接回信写漏改；新文档当天归档；老板转来=已部署；没回信 → [垃圾箱](feedback_gmail_spam_blind_spot.md)；[国内版](feedback_domestic_vs_intl_tech_flow.md) |
-| 接「上次的活」 / 给海外 Codex 同步素材 | [[feedback-parallel-sessions-check-first]] ／ 素材走老板 Drive 同步文件夹 → [详](reference_drive_sync_overseas.md) |
+| 接「上次的活」 / 给海外 Codex 同步素材 | [[feedback-parallel-sessions-check-first]] ／ 素材不再传 Drive，放本机上传区后告诉总指挥 → [详](reference_drive_sync_overseas.md) |
 | 战略台 / 任务清单 / 活动进日历 | 🔴 [战略台](reference_strategy_dashboard.md)；[周一活动扫描](feedback_weekly_event_scan.md) |
 | 定时任务 / 心跳频率 ／ 开重活前看内存 | 🔴 [[feedback-heartbeat-not-cron]] — `7 * * * *`；重启先重建 ／ 提交余量 → [详](feedback_memory_commit_headroom.md) |
 | **获客判断 / 报价** | 🔴 [现行口径](feedback_current_film_rules.md) 第三节（全自动、前置条件）；⛔ 扫 / 回 WhatsApp（11-14） |
