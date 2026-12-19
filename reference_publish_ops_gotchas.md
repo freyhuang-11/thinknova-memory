@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 6862e621-cd1a-482c-a813-ec6d018d14ad
-  modified: 2026-10-10T04:27:33.103Z
+  modified: 2026-12-19T21:28:14.928Z
 ---
 
 脚本都在 `03_工作台\发布队列\`、`TikTok\_auto\`、`周复盘_1007\`、`新内容_M系列_1008\_build\`。
@@ -28,7 +28,7 @@ metadata:
 - 小红书回读用 `发布队列/_resched_xhs_probe.py "<标题>"`（它会滚内层 div.content），稳定可用。
 - 🔴 视频号封面一直「生成中」、发表灰：页面要下 rhino_video.wasm（4.8MB），这台机器 63 KB/s，页面自己下会中止。publish.py 已先预取进缓存（11-05 探测 + dry 各过一次，样本少）。内存低于约 0.3GB 时页面卡死，别硬试；任务列表和发布页列在 shadow 里，locator 要用主页面。位置只能搜附近，选「不显示位置」。设可见权限：视频号 _set_private.py、抖音 _dy_set_private.py。
 - TikTok 图文走上传页 Photos 标签（默认 Videos，input 只收单个视频）；publish.py 的 job 写 files，11-05 只 --dry 过。
-- `_tt_list_ids.py` 自己拿 _render.lock，⛔ 再包 `_with_lock.py`，否则死锁一直占锁（11-05 空等 1 小时）。
+- `_tt_list_ids.py`、`发布队列/_xhs_cards_all.py` 自己拿 _render.lock，⛔ 再包 `_with_lock.py`，否则死锁空等到超时、零输出（11-05 空等 1 小时；12-20 夜读 rednote 两次各卡 5 / 9 分钟）。套锁前先看脚本开头说明里有没有「自己拿锁」。
 - Git Bash 里 `_with_lock.py . cmd /c npx ...` 的 /c 会被改写，0 秒退出还报退出码 0；要写 `cmd //c`，渲完看文件在不在。
 - 🔴 小红书标题上限 20 按页面计数算，一面国旗算 4 字：超限时点发布无反应、不报错。publish.py 读 `.max_suffix` 拦截（11-04）；计数以页面为准，⛔ 自己数。
 - 定时换新版：`发布队列\_swap_sub_1007.py Lx` 流程是删旧 → 回读剩 0 → 排新；删不干净就停，避免一条变两条。删定时属于删平台内容，要老板亲口同意。
