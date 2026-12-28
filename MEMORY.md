@@ -92,8 +92,8 @@
 # 用户与沟通
 - 🔴 [AgentMemoryVault](reference_agent_memory_vault.md) — 开工 pull,收工只 add 自己的并验远端
 - [用户画像](user_profile.md) ／ [团队成员：转来的截图是团队决定](user_team_members.md) ／ [签约主体](reference_company_entity.md)
-- 🔴🔴🔴 [不再和 Muse 对接，用 Duet](feedback_read_muse_sheet_every_beat.md) — 12-16 老板定；⛔ 读写 Muse 表，要老板定的事写进本会话收尾
-- 🔴🔴🔴 [回复老板一律中文](feedback_reply_in_chinese.md) — 含工具调用之间的每一句进度说明
+- 🔴🔴🔴 [不再和 Muse 对接，用 Duet](feedback_read_muse_sheet_every_beat.md) — ⛔ 读写 Muse 表
+- 🔴🔴🔴 [回复老板一律中文](feedback_reply_in_chinese.md)
 - 🔴 [Yiping 课程 40%](project_course_promoter_yiping.md)／[课程现状](project_course_1121_status.md)／🔴🔴 [只定规矩不下场](feedback_commander_sets_rules_lines_execute.md)／[海报生图](feedback_poster_use_generated_image.md)
 - 🔴🔴🔴 [⛔ import 一次性脚本借函数](feedback_no_import_scripts_for_functions.md) — 要用就复制函数
 - 🔴🔴 [⛔ 一直新开 Chrome](feedback_chrome_no_new_window.md) — 先看已有标签再用；没有 Claude 标签组时只开 1 个并一直复用
